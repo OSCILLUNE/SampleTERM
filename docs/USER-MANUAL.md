@@ -16,6 +16,10 @@ SampleTERM targets AKAI MPC Sample firmware **1.4.0.8** via the stock **Develope
 4. Insert the card. Accept the script prompt only if it matches the package you intend to run. When SampleTERM starts, confirm the version with **B2**.
 5. Type `exit` and press **PLAY**, or press **SHIFT+STOP**, to return to the stock interface. **B3** opens the shutdown confirmation; **STOP** confirms and **PLAY** cancels. Use a normal shutdown before removing the card. Turn off Developer Mode when you no longer need it.
 
+### Uninstall from the SD card
+
+Shut down the MPC, then mount the card on a computer. Move only SampleTERM’s active root `autorun.sh` and `terminal-ram/` out of the card root; remove its optional key guide if desired. Restore your previous autorun from the backup if you want to use another mod. Leave project/sample folders and `SampleTERM/log/` and `SampleTERM/screen/` alone unless you intentionally want to remove those exports. Safely eject the card before reinserting it.
+
 ## Controls at a glance
 
 | Control | Action |

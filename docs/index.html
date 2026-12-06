@@ -11,28 +11,35 @@
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap site-head">
-  <a class="brand" href="./">Sample<span>TERM</span></a>
-  <nav aria-label="Main"><a href="#manual">Manual</a><a href="#screens">Screens</a><a href="#download">Download</a><a href="https://github.com/OSCILLUNE/SampleTERM">GitHub</a></nav>
+  <a class="brand" href="#content">Sample<span>TERM</span></a>
+  <nav aria-label="Main"><a href="#installation">Install</a><a href="#manual">Manual</a><a href="#screens">Screens</a><a href="#download">Download</a><a href="https://github.com/OSCILLUNE/SampleTERM">GitHub</a></nav>
 </header>
 <main id="content" class="wrap">
   <section class="hero" aria-labelledby="headline">
-    <div>
-      <p class="eyebrow"><span class="dot"></span> OSCILLUNE / MPC SAMPLE MOD</p>
-      <h1 id="headline">A terminal on<br>your MPC<span>.</span></h1>
-      <p class="intro">Run Bash on the sampler’s own screen. Type with the pads, browse commands with DATA, and scroll through output with the fader.</p>
-      <div class="actions"><a class="button primary" href="#download">Download</a><a class="button" href="#manual">Get started</a></div>
-      <p class="meta">v0.1.12 · QA and on-device test <span>/</span> Firmware 1.4.0.8 <span>/</span> Developer Mode</p>
+    <div class="hero-copy">
+      <img class="brand-art" src="assets/sampleterm-banner.webp" width="900" height="600" alt="SampleTERM by OSCILLUNE: arcade-style pixel artwork with a pad sampler and terminal mascot">
+      <h1 id="headline">A real root shell.<br>On your MPC<span>.</span></h1>
+      <p class="intro">Run Bash, type with the pads, pick commands with DATA, and scroll through output with the fader.</p>
+      <div class="actions"><a class="button primary" href="#download">Download</a><a class="button" href="#installation">Get started</a></div>
+      <p class="meta">v0.1.12 <span>/</span> Firmware 1.4.0.8 <span>/</span> Official Developer Mode</p>
     </div>
-    <figure class="hero-screen">
-      <div class="hero-bezel"><div class="screen-label"><span>LCD / 320 × 240</span><span>EARLIER QA CAPTURE</span></div><img src="assets/command-picker.png" width="320" height="240" alt="MPC display with the SampleTERM Bash prompt and whoami selected in the SAMPLE command picker"></div>
-      <figcaption><span>SAMPLE</span> picks a command. <span>DATA</span> inserts. <span>PLAY</span> runs it.</figcaption>
+    <figure class="hero-screen" id="interface">
+      <div class="hero-bezel"><div class="screen-label"><span>LCD / 320 × 240</span><span>v0.1.12 · ACTUAL QA</span></div><img src="assets/hero-session.png" width="320" height="240" alt="SampleTERM on the virtual MPC Sample LCD, showing Bash command output from a real test session"></div>
+      <figcaption>Bash on the MPC display. <span>SAMPLE</span> picks a command, <span>DATA</span> inserts it, <span>PLAY</span> runs it.</figcaption>
     </figure>
   </section>
 
   <aside class="notice" role="note"><strong>ROOT ACCESS</strong><p>Commands can permanently change your MPC. Back up your SD card, projects and samples; use this unofficial mod at your own risk.</p></aside>
 
+  <section id="installation" class="section">
+    <p class="eyebrow">01 / INSTALLATION</p>
+    <h2>One SD card. No firmware flash.</h2>
+    <p class="muted">Use firmware <strong>1.4.0.8</strong> with official Developer Mode. Back up the card, move any existing active autorun aside, and copy the contents of the SD ZIP.</p>
+    <a class="text-link" href="https://github.com/OSCILLUNE/SampleTERM/blob/main/docs/USER-MANUAL.md#install-launch-exit">Read installation and rollback →</a>
+  </section>
+
   <section id="manual" class="section">
-    <p class="eyebrow">01 / USER MANUAL</p>
+    <p class="eyebrow">02 / INTERFACE & CONTROLS</p>
     <h2>Play the keyboard.</h2>
     <div class="feature-grid">
       <article><h3>Type on pads</h3><p>Three keyboard banks cover letters, digits and symbols. Use DATA to pick a single character or browse the 37 presets under SAMPLE.</p></article>
@@ -43,20 +50,20 @@
   </section>
 
   <section id="screens" class="section">
-    <p class="eyebrow">02 / LCD GALLERY</p>
+    <p class="eyebrow">03 / LCD GALLERY</p>
     <h2>What it looks like.</h2>
     <details class="gallery">
-      <summary>Show three screenshots from earlier QA builds</summary>
+      <summary>Show three more LCD captures</summary>
       <div class="screen-grid">
         <figure><a href="assets/on-device-help.png"><img src="assets/on-device-help.png" width="320" height="240" loading="lazy" alt="B1 quick guide explaining the SAMPLE command picker"></a><figcaption>B1 on-device manual</figcaption></figure>
         <figure><a href="assets/violet-theme.png"><img src="assets/violet-theme.png" width="320" height="240" loading="lazy" alt="Terminal in the violet night color theme"></a><figcaption>One of six display themes</figcaption></figure>
-        <figure><a href="assets/clear-live.png"><img src="assets/clear-live.png" width="320" height="240" loading="lazy" alt="Live Bash prompt reset to the first line after clear"></a><figcaption>Live prompt after <code>clear</code></figcaption></figure>
+        <figure><a href="assets/hero-session-alt.png"><img src="assets/hero-session-alt.png" width="320" height="240" loading="lazy" alt="Actual Linux session with the SAMPLE picker highlighting top"></a><figcaption>Command picker on the live shell</figcaption></figure>
       </div>
     </details>
   </section>
 
   <section id="download" class="section">
-    <p class="eyebrow">03 / DOWNLOAD</p>
+    <p class="eyebrow">04 / DOWNLOAD</p>
     <h2>Pick the right firmware.</h2>
     <div class="download-card">
       <div><p class="eyebrow">SD-CARD PACKAGE</p><h3>SampleTERM v0.1.12</h3><p>AKAI MPC Sample <strong>1.4.0.8</strong> · Official Developer Mode</p><p class="meta">1.4.0.8 passed emulator QA and an owner-reported on-device test. Firmware 1.3 is not supported.</p></div>
