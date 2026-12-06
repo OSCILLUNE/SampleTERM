@@ -4,7 +4,7 @@
 
 ## Supported setup
 
-SampleTERM targets AKAI MPC Sample firmware **1.4.0.8** via the stock **Developer Mode** loader. Local v0.1.11 on-device testing does not validate the v0.1.12 public pre-release on physical hardware. The current package did not load on 1.3.0.12 in emulator QA. The protections in the loader are intentional. The pads are the supported input method; QEMU USB keyboard tests do not establish physical USB keyboard support.
+SampleTERM targets AKAI MPC Sample firmware **1.4.0.8** via the stock **Developer Mode** loader. v0.1.12 passed QA and the device owner reported normal operation on a physical MPC Sample; this is not exhaustive hardware certification. The current package did not load on 1.3.0.12 in emulator QA. The protections in the loader are intentional. The pads are the supported input method; QEMU USB keyboard tests do not establish physical USB keyboard support.
 
 **Before installing:** back up SD card contents, projects and samples. Full root permissions are not a sandbox: a command can permanently alter system or project files. Use at your own risk.
 

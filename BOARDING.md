@@ -1,8 +1,8 @@
 # SampleTERM: start here
 
-**Public code:** v0.1.12 (QA only). **Behavioral baseline:** v0.1.11, a pad-operated Bash terminal for AKAI MPC Sample.
+**Current code:** v0.1.12 (QA passed; owner-reported physical test). **Behavioral baseline:** v0.1.11, a pad-operated Bash terminal for AKAI MPC Sample.
 The supported target is firmware **1.4.0.8** via its Developer Mode
-autorun. Do not treat 1.3.0.12 as compatible. QA and real-device claims
+autorun. Do not treat 1.3.0.12 as compatible; support is out of scope. QA and real-device claims
 must be tracked separately.
 
 ## Read only what you need

@@ -203,4 +203,4 @@ claiming that XML autoplay alone guarantees it.
 
 ## Public preview v0.1.12
 
-The public source replaces the prototype DRM backend and MIDI parser with independent implementations. The v0.1.11 on-device baseline is not the public binary. See [1.4 QA evidence](../qa/firmware-1.4.0.8-v0.1.12.md), [1.3 negative result](../qa/firmware-1.3.0.12.md), and [license/provenance](THIRD-PARTY.md). The public v0.1.12 package has not been run on a physical MPC.
+The public source replaces the prototype DRM backend and MIDI parser with independent implementations. The v0.1.11 on-device baseline is not the public binary. See [1.4 QA evidence](../qa/firmware-1.4.0.8-v0.1.12.md), [1.3 negative result](../qa/firmware-1.3.0.12.md), and [license/provenance](THIRD-PARTY.md). The owner reported successful physical operation of v0.1.12 after the exact package was transferred to SD on 6 December 2026. Individual physical test steps were not logged. Keep the 1.4.0.8 guard; the owner dropped 1.3 support from scope.

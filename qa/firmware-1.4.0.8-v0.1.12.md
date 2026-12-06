@@ -9,4 +9,8 @@ Tested the exact candidate ZIP on an isolated virtual MPC Sample using the 1.4.0
 - SHIFT+B1 and SHIFT+B2 produced an opt-in TXT and a valid JPEG on the virtual SD card, respectively.
 - SHIFT+STOP restored the stock service and removed SampleTERM's runtime directory.
 
-This checks the QA path only. Physical display behavior, the SPI repaint fallback, and physical USB remain separate tests. Firmware 1.3.0.12 remains unsupported.
+The items above describe emulator QA only.
+
+## Physical device follow-up
+
+On 6 December 2026, the owner reported normal operation after the exact v0.1.12 release-candidate ZIP was copied to the physical MPC Sample SD card. This is a successful owner-reported smoke test, not a feature-by-feature hardware run. In particular, it does not establish physical USB keyboard support. Firmware 1.3.0.12 is unsupported and out of scope.
