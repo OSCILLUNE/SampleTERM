@@ -1,0 +1,6 @@
+SampleTERM is GPL-3.0-or-later. See GPL-3.0.txt and the separate notices.
+GNU Bash and Debian libtinfo6 are separately licensed bundled programs/files.
+For the exact corresponding source, see the release alongside this binary:
+https://github.com/OSCILLUNE/SampleTERM/releases
+Download the SampleTERM source archive and Debian corresponding-source archive for the same tag.
+No AKAI firmware is included or required to build the SampleTERM program.

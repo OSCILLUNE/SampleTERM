@@ -1,0 +1,7 @@
+*.c text eol=lf
+*.h text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+packaging/terminal-ram/bash-launch text eol=lf
+*.png binary
+*.jpg binary
