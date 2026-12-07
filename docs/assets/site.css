@@ -78,3 +78,19 @@ code{font-family:var(--mono)}
   .video-grid,.related-card{grid-template-columns:minmax(0,1fr)}
   .related-card img{max-width:24rem}
 }
+
+/* Same headline/art hierarchy as the OSCILLUNE front page. */
+.hero{grid-template-columns:minmax(0,.84fr) minmax(0,1.35fr);gap:clamp(1.7rem,4vw,4rem);padding:clamp(2rem,6.6vw,5.25rem) 0}
+.hero h1{font-size:clamp(2.85rem,5.5vw,5.2rem);line-height:.98;text-wrap:initial}
+.hero-art{padding:.52rem;border:1px solid #416079;border-radius:.9rem;background:#0a1422;box-shadow:0 12px 28px #02070c66;min-width:0}
+.hero-art .brand-art{margin:0;border-radius:.52rem;box-shadow:none}
+.hero-art figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.22rem .6rem;margin:0;padding:.58rem .25rem .16rem}
+.lcd-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin-top:1.35rem}
+.lcd-pair figure{min-width:0}
+.lcd-pair .hero-bezel a{display:block}
+.demo-actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:.7rem;font-size:.84rem}
+.demo-actions button{background:var(--panel);color:var(--ink);font-family:inherit;cursor:pointer}
+.demo-actions button[hidden]{display:none}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@media(max-width:50rem){.hero,.lcd-pair{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}}
+@media(max-width:24rem){.hero h1{font-size:clamp(2.35rem,11vw,2.85rem)}}
