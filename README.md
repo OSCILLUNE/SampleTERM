@@ -68,11 +68,15 @@ Firmware **1.3.0.12** is not supported. The v0.1.12 package passed emulator QA a
 
 ## Also by OSCILLUNE: ArpeggiGator
 
+<div align="center">
+
 <a href="https://github.com/OSCILLUNE/ArpeggiGator#readme"><img src="docs/assets/arpeggigator-banner.webp" width="360" alt="ArpeggiGator by OSCILLUNE"></a>
 
 Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.
 
 [ArpeggiGator README ↗](https://github.com/OSCILLUNE/ArpeggiGator#readme) · [Project site and manual ↗](https://oscillune.github.io/ArpeggiGator/)
+
+</div>
 
 ## Download
 
