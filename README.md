@@ -14,6 +14,8 @@
 
 [Install](#installation) · [Interface](#interface) · [Controls](#controls) · [Download](#download)
 
+<a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
+
 </div>
 
 ---
