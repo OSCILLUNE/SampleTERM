@@ -1,5 +1,7 @@
 <div align="center">
 
+<a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
+
 <img src="docs/assets/sampleterm-banner.webp" alt="SampleTERM by OSCILLUNE — pixel-art terminal and pad sampler" width="520">
 
 # SampleTERM
@@ -13,8 +15,6 @@
 [User manual](docs/USER-MANUAL.md) · [Project site](https://oscillune.github.io/SampleTERM/) · [SD-card ZIP](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SampleTERM-v0.1.12.zip)
 
 [Install](#installation) · [Interface](#interface) · [Controls](#controls) · [Download](#download)
-
-<a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
 
 </div>
 
