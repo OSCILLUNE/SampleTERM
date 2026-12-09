@@ -16,6 +16,8 @@
 
 [Install](#installation) · [Interface](#interface) · [Controls](#controls) · [Download](#download)
 
+**Support SampleTERM:** [Ko-fi](https://ko-fi.com/arpeggigator) · [GitHub Sponsors](https://github.com/sponsors/OSCILLUNE)
+
 </div>
 
 ---
@@ -43,6 +45,23 @@ Firmware **1.3.0.12** is not supported. The v0.1.12 package passed emulator QA a
 <em>SampleTERM v0.1.12 · actual 320 × 240 QA LCD capture</em>
 
 </div>
+
+### SampleTERM in action
+
+Real LCD captures from the SampleTERM v0.1.12 QA emulator. Each loop uses a different built-in display theme.
+
+<p align="center">
+  <img src="docs/assets/demo/top.gif" width="320" alt="The live top process monitor in the white-on-black theme">
+  <img src="docs/assets/demo/scrollback.gif" width="320" alt="Scrolling through terminal output with the MPC fader in the green phosphor theme">
+</p>
+
+<p align="center"><code>top</code> (White on black) · Fader scrollback (Green phosphor)</p>
+
+<p align="center">
+  <img src="docs/assets/demo/vi.gif" width="320" alt="Typing in vi from SampleTERM in the black-on-white theme">
+</p>
+
+<p align="center">Typing in <code>vi</code> (Black on white)</p>
 
 ## Controls
 
