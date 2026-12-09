@@ -81,7 +81,7 @@ code{font-family:var(--mono)}
 
 /* Same headline/art hierarchy as the OSCILLUNE front page. */
 .hero{grid-template-columns:minmax(0,.84fr) minmax(0,1.35fr);gap:clamp(1.7rem,4vw,4rem);padding:clamp(2rem,6.6vw,5.25rem) 0}
-.hero h1{font-size:clamp(2.85rem,5.5vw,5.2rem);line-height:.98;text-wrap:initial}
+.hero h1{font-size:clamp(2.85rem,5.5vw,5.2rem);line-height:.98;letter-spacing:normal;text-wrap:initial}
 .hero-art{padding:.52rem;border:1px solid #416079;border-radius:.9rem;background:#0a1422;box-shadow:0 12px 28px #02070c66;min-width:0}
 .hero-art .brand-art{margin:0;border-radius:.52rem;box-shadow:none}
 .hero-art figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.22rem .6rem;margin:0;padding:.58rem .25rem .16rem}
