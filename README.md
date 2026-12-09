@@ -2,7 +2,7 @@
 
 <a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
 
-<img src="docs/assets/sampleterm-banner.webp" alt="SampleTERM by OSCILLUNE — pixel-art terminal and pad sampler" width="520">
+<img src="docs/assets/sampleterm-banner.webp" alt="SampleTERM by OSCILLUNE: root Bash on the AKAI MPC Sample" width="520">
 
 # SampleTERM
 
@@ -48,7 +48,7 @@ Firmware **1.3.0.12** is not supported. The v0.1.12 package passed emulator QA a
 
 ### SampleTERM in action
 
-Real LCD captures from the SampleTERM v0.1.12 QA emulator. Each loop uses a different built-in display theme.
+Real LCD captures from the SampleTERM v0.1.12 QA emulator, shown in built-in display themes.
 
 <p align="center">
   <img src="docs/assets/demo/top.gif" width="320" alt="The live top process monitor in the white-on-black theme">
@@ -59,9 +59,10 @@ Real LCD captures from the SampleTERM v0.1.12 QA emulator. Each loop uses a diff
 
 <p align="center">
   <img src="docs/assets/demo/vi.gif" width="320" alt="Typing in vi from SampleTERM in the black-on-white theme">
+  <img src="docs/assets/demo/history-search.gif" width="320" alt="Bash reverse search: repeat Ctrl+R to cycle through matching commands in the black-on-white theme">
 </p>
 
-<p align="center">Typing in <code>vi</code> (Black on white)</p>
+<p align="center">Typing in <code>vi</code> · Repeated <code>Ctrl+R</code> cycles through Bash history (Black on white)</p>
 
 ## Controls
 
