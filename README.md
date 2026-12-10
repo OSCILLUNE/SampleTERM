@@ -92,11 +92,11 @@ Real LCD captures from the SampleTERM v0.1.12 QA emulator, shown in built-in dis
 
 <div align="center">
 
-<a href="https://github.com/OSCILLUNE/ArpeggiGator#readme"><img src="docs/assets/arpeggigator-banner.webp" width="360" alt="ArpeggiGator by OSCILLUNE"></a>
+<a href="https://oscillune.github.io/ArpeggiGator/"><img src="docs/assets/arpeggigator-banner.webp" width="360" alt="ArpeggiGator by OSCILLUNE"></a>
 
 Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.
 
-[ArpeggiGator README ↗](https://github.com/OSCILLUNE/ArpeggiGator#readme) · [Project site and manual ↗](https://oscillune.github.io/ArpeggiGator/)
+[ArpeggiGator project website ↗](https://oscillune.github.io/ArpeggiGator/) · [User Manual ↗](https://oscillune.github.io/ArpeggiGator/user-manual.html)
 
 </div>
 
