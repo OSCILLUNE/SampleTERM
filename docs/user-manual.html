@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>USER-MANUAL</title><style>*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:#0c1725;color:#e8f4fc;font:16px/1.65 system-ui,-apple-system,sans-serif}.wrap{max-width:980px;margin:auto;padding:28px 24px 60px}a{color:#62e1e6;text-underline-offset:3px}img,video{max-width:100%;height:auto;border-radius:10px}h1,h2,h3{line-height:1.13;color:#f1f8fd;scroll-margin-top:14px}h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.04em}h2{font-size:clamp(1.35rem,4vw,2rem);margin-top:1.8em;padding-top:.45em;border-top:1px solid #2b4357}h3{margin-top:1.5em}pre{padding:16px;background:#09121d;overflow:auto;border:1px solid #2b4357;border-radius:12px}code{color:#bceff2;background:#09121d;border-radius:4px;padding:.12em .26em}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:8px 12px;border:1px solid #365064;overflow-wrap:anywhere}tr:nth-child(even){background:#111f2e}p,li{color:#c3d5e4}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:15px}.card{display:block;padding:18px;border:1px solid #355268;background:#122235;border-radius:14px;text-decoration:none}.card strong{display:block;font-size:1.25rem}.card span{color:#c3d5e4}nav{background:#122235;border:1px solid #355268;border-radius:10px;padding:8px 14px;margin-bottom:28px}.eyebrow{font:700 .8rem/1.8 monospace;letter-spacing:.13em;color:#62e1e6;text-transform:uppercase}.table{overflow:auto}hr{border:0;border-top:1px solid #2b4357}.table th:first-child,.table td:first-child{overflow-wrap:normal;word-break:normal}.diagnostic-table th:first-child,.diagnostic-table td:first-child{width:24%;min-width:9rem;font-weight:650}.diagnostic-table td:last-child{overflow-wrap:break-word}@media(max-width:620px){.diagnostic-table{overflow:visible}.diagnostic-table table,.diagnostic-table tbody{display:block}.diagnostic-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.diagnostic-table tr{display:block;border:1px solid #365064;border-radius:10px;margin-bottom:12px;padding:12px 14px;background:#111f2e}.diagnostic-table td{display:block;width:100%;border:0;padding:0}.diagnostic-table td:first-child{width:auto;min-width:0;margin-bottom:6px;color:#62e1e6}.diagnostic-table td:last-child{overflow-wrap:break-word}}</style><main class="wrap"><nav><a href="index.html">← SampleTERM home</a></nav><h1 id="sampleterm-user-manual">SampleTERM user manual</h1>
+<p><a href="https://github.com/OSCILLUNE/SampleTERM">Home</a> · <a href="downloads.html">Downloads</a> · <a href="https://github.com/OSCILLUNE/SampleTERM/releases">Release history</a></p>
+<blockquote>
+<p>This manual documents the <strong>v0.2.0 release</strong>. For the older build, use the <a href="https://github.com/OSCILLUNE/SampleTERM/blob/v0.1.12/docs/USER-MANUAL.md">v0.1.12 manual</a>.</p>
+</blockquote>
+<h2 id="supported-setup">Supported setup</h2>
+<p>SampleTERM targets AKAI MPC Sample firmware <strong>1.4.0.8</strong> via the stock <strong>Developer Mode</strong> loader. The v0.2.0 SD build passed QA in a 1.4.0.8 virtual MPC Sample and was approved by the owner on their physical unit. Firmware 1.3.0.12 is not supported. The protections in the loader are intentional. The pads are the supported input method; QEMU USB keyboard tests do not establish physical USB keyboard support.</p>
+<p><strong>Before installing:</strong> back up SD card contents, projects and samples. Full root permissions are not a sandbox: a command can permanently alter system or project files. Use at your own risk.</p>
+<h2 id="install-launch-exit">Install, launch, exit</h2>
+<ol>
+<li>Use the SD package for your firmware and version, and verify its SHA-256 against the matching checksum. Choose the matching package on the <a href="downloads.html">Downloads page</a>.</li>
+<li>Extract the ZIP. On a backed-up card, move any existing autorun launcher out of its active path. Do not merge this package into another mod’s autorun. Copy the extracted <code>autorun.sh</code> and <code>terminal-ram/</code> to the <strong>root</strong> of the SD card, next to each other.</li>
+<li>Safely unmount the card from the computer. On the MPC, use <strong>SHIFT + PAD 8</strong> to open MIDI Configuration, select <strong>Dev Enhancements (Beta)</strong> with DATA, and confirm the warning. Enable <strong>Developer Mode</strong> within that menu. See <a href="https://support.akaipro.com/en/support/solutions/articles/69000885361-mpc-sample-1-4-dev-enhancements-beta-frequently-asked-questions">Akai’s Developer Mode FAQ</a>.</li>
+<li>Insert the card. Accept the script prompt only if it matches the package you intend to run. When SampleTERM starts, confirm the version with <strong>B2</strong>.</li>
+<li>Type <code>exit</code> and press <strong>PLAY</strong>, or press <strong>SHIFT+STOP</strong>, to return to the stock interface. <strong>B3</strong> opens the shutdown confirmation; <strong>STOP</strong> cancels and <strong>PLAY</strong> powers off from the confirmation screen. Use a normal shutdown before removing the card. Turn off Developer Mode when you no longer need it. If you want to return to stock for the whole session, shut down normally, remove or restore the SD card, then start the MPC again.</li>
+</ol>
+<h3 id="uninstall-from-the-sd-card">Uninstall from the SD card</h3>
+<p>Shut down the MPC, then mount the card on a computer. Move only SampleTERM’s active root <code>autorun.sh</code> and <code>terminal-ram/</code> out of the card root; remove its optional key guide if desired. Restore your previous autorun from the backup if you want to use another mod. Leave project/sample folders and <code>SampleTERM/log/</code> and <code>SampleTERM/screen/</code> alone unless you intentionally want to remove those exports. Safely eject the card before reinserting it.</p>
+<h2 id="controls-at-a-glance">Controls at a glance</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PAD BANK, pads 1–16</td>
+<td>Cycle A/B/C; type from the selected bank</td>
+</tr>
+<tr>
+<td>DATA</td>
+<td>Turn to choose a character; press to insert it</td>
+</tr>
+<tr>
+<td>SHIFT / PAD FX</td>
+<td>Hold for uppercase or alternate symbols / hold for Ctrl combinations</td>
+</tr>
+<tr>
+<td>STOP / PLAY / ERASE</td>
+<td>Space / Enter / Backspace (hold ERASE to repeat)</td>
+</tr>
+<tr>
+<td>NOTE REPEAT / SEQ / KNOB FX</td>
+<td>Tab / <code>/</code> / <code>-</code>; no SHIFT or bank change</td>
+</tr>
+<tr>
+<td>SHIFT+PAD BANK</td>
+<td>Open the 4×4 character picker; press a pad to insert, STOP to cancel</td>
+</tr>
+<tr>
+<td>MINUS / PLUS</td>
+<td>Cursor left / right</td>
+</tr>
+<tr>
+<td>CHOP / LOOP</td>
+<td>Up / down; Bash command history at the prompt</td>
+</tr>
+<tr>
+<td>MUTE / 16 LEVELS</td>
+<td>Ctrl+C / Ctrl+R</td>
+</tr>
+<tr>
+<td>SAMPLE</td>
+<td>Open or cancel the 50-preset alphabetical command picker (includes cd ~ and cd -)</td>
+</tr>
+<tr>
+<td>SHIFT+SAMPLE</td>
+<td>Open SampleCHECK, or go back from the key tester</td>
+</tr>
+<tr>
+<td>Fader</td>
+<td>Bottom: live terminal. Move up for output history</td>
+</tr>
+<tr>
+<td>K1 / TAP TEMPO</td>
+<td>Text size / cycle nine screen themes</td>
+</tr>
+<tr>
+<td>SAMPLE SELECT</td>
+<td>Cycle rainbow, pastel, comet, starfield, campfire, SampleTERM scroll, then off</td>
+</tr>
+<tr>
+<td>B1 / B2 / B3</td>
+<td>11-page help (B1/STOP to close) / version / power menu</td>
+</tr>
+<tr>
+<td>SHIFT+B1 / SHIFT+B2</td>
+<td>Export terminal text or a diagnostic report to SD / save LCD JPEG to SD</td>
+</tr>
+<tr>
+<td>SHIFT+B3 in SampleCHECK</td>
+<td>Dump all eight diagnostics and additional system details to one TXT</td>
+</tr>
+</tbody></table></div>
+<h3 id="keyboard-banks">Keyboard banks</h3>
+<p>The rows below run from pads 1 to 16. The physical A/B/C light shows the active bank. The top bar shows the DATA character and the session SD card status: SD:RW (read/write mount), SD:RO (read-only mount), or SD:-- (a mount of the original session card cannot be verified).</p>
+<pre><code class="language-text">A        a b c d  e f g h  i j k l  m n o p
+A SHIFT  A B C D  E F G H  I J K L  M N O P
+B        q r s t  u v w x  y z [ ]  &#39; \ ` =
+B SHIFT  Q R S T  U V W X  Y Z { }  &quot; | ~ +
+C        1 2 3 4  5 6 7 8  9 0 - +  , . / ;
+C SHIFT  ! @ # $  % ^ &amp; *  ( ) | _  &lt; &gt; ? :
+</code></pre>
+<h3 id="fast-typing">Fast typing</h3>
+<p><strong>NOTE REPEAT</strong> sends Tab to the active program. At the Bash prompt, Tab completes commands and paths; a second tap can show multiple matches. It never sends Enter. <strong>SEQ</strong> types <code>/</code> and <strong>KNOB FX</strong> types <code>-</code> no matter which bank is active. These three shortcuts do not enter text while the SAMPLE picker or an overlay is open.</p>
+<p><strong>ERASE</strong> deletes once on press, waits about 600 ms, then repeats about every 65 ms until release. It does not repeat inside a picker.</p>
+<p>Press <strong>SHIFT+PAD BANK</strong> once. The 4×4 map stays open after you release SHIFT. Tap any pad to insert exactly the character shown and close the map. Hold SHIFT while choosing for the alternate layer. The map does not change the active bank or send Enter; <strong>STOP</strong> cancels without sending a space; <strong>PLAY</strong> also closes the map without typing.</p>
+<h3 id="pad-and-panel-lighting">Pad and panel lighting</h3>
+<p><a href="assets/demo-v020/pad-lights.gif">Watch the pad and panel light effects on a virtual MPC Sample</a>.</p>
+<p>Rainbow keeps the panel dim; Pastel follows the nearby pads: red on REC, green on PLAY and white on STOP for neutral or cool shades. Comet snakes horizontally and then vertically with a trail on both grids (the button pattern is transposed). The lower transport LEDs echo the same trail in two fixed columns. Starfield adds blue, mint and gold pad twinkles. Campfire uses the red recording indicators only as lights, keeps PLAY/STOP dark, and leaves faint upper embers. SAMPLE and TERM drive pink and white panel chases, respectively, and the transport lamps play an off-beat pattern. The fader light follows each animation. Off clears every animated LED, including the fader light. The A/B/C status lamp stays active. The owner verified that the physical indicators follow the bank. While showing a white effect, hold SHIFT and press SAMPLE SELECT to switch the white die or use the single-color-only fallback. This setting is session-local; no behavior of transport keys is changed.</p>
+<h2 id="samplecheck">SampleCHECK</h2>
+<p><a href="assets/demo-v020/samplecheck.gif">Watch the SampleCHECK menu on a virtual MPC Sample</a>.</p>
+<p><strong>SHIFT+SAMPLE</strong> opens the diagnostics menu. Unshifted <strong>SAMPLE</strong> still opens the Bash command picker. Turn <strong>DATA</strong> to browse; press <strong>PLAY</strong> or <strong>DATA</strong> to open. <strong>STOP</strong> moves back one level, except in <strong>KEYS / KNOB TEST</strong>, where STOP itself is tested. Press <strong>SHIFT+SAMPLE</strong> to go back from that screen. <strong>SHIFT+STOP</strong> still exits to stock. The diagnostics never type into Bash.</p>
+<div class="table diagnostic-table"><table role="table" aria-label="SampleCHECK tests">
+<thead>
+<tr>
+<th>Test</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SYSTEM INFO</td>
+<td>Firmware/build, uptime, load, RAM used, Linux kernel/architecture and OS identification.</td>
+</tr>
+<tr>
+<td>PAD TEST</td>
+<td>Held pad highlights on the LCD. Cells show last velocity and hit count. An asterisk marks a same-pad re-strike within 80 ms, not a diagnosis of a faulty pad. B1 resets.</td>
+</tr>
+<tr>
+<td>KEYS / KNOB TEST</td>
+<td>Press all 24 front buttons, including DATA push and STOP; move DATA, K1–K3, MAIN VOL and the fader. Buttons are red while held and stay blue after release. From left: FADER, MAIN, K1, K2, K3 and DATA. REC GAIN is not reported as a digital knob; adjust it during the rear line input test. The fader follows its physical position, knobs show pointers, and the rim notches on the DATA encoder spin with each turn. The last event/value appears at the bottom.</td>
+</tr>
+<tr>
+<td>LCD TEST</td>
+<td>Full-screen white, black, red, green, blue and grayscale. Turn DATA to browse, or press DATA or PLAY for the next frame; B1 hides or restores the high-contrast guide. STOP exits even on the black screen.</td>
+</tr>
+<tr>
+<td>AUDIO TEST</td>
+<td>PLAY: quiet left-then-right test tone. Choose the source with B1: built-in Mic (default), rear line stereo, L or R. B2 records two seconds to RAM and replays quietly. The test temporarily selects the analog input and restores the original route before playback or on cancellation. Use headphones; MAIN VOL has no effect. Adjust REC GAIN for rear line input. USB audio capture is not offered. STOP silences and goes back.</td>
+</tr>
+<tr>
+<td>NETWORK DIAGNOSTICS</td>
+<td>B1 changes page and DATA scrolls. Pages show interfaces/link and known IPv4 assignment, routes/DNS, TCP listeners and bound UDP sockets, running network daemons, and hosts. On ACTIVE TESTS, choose a gateway or 8.8.8.8 ping/traceroute with B2, run with PLAY or DATA, cancel with B3. The DHCP offer test sends Discovery only on a single eligible connected interface without IPv4. It reports an offer; it does not request, configure or renew a lease. No packets are sent merely by opening the menu.</td>
+</tr>
+<tr>
+<td>STORAGE INFO</td>
+<td>B1, DATA or PLAY switches between internal storage (/, /data, /boot) and microSD. Views show usage, filesystem and RO/RW status, plus the SD mount name. An unmounted /boot or /data is labeled as such. No writes or repair.</td>
+</tr>
+<tr>
+<td>USB INFO</td>
+<td>Host enumeration and root hubs are shown separately from the MPC’s peripheral controller (UDC), negotiated speed, driver, and configured gadget functions when exposed. On a PC-to-MPC cable, compare DEVICE/UDC and SPEED, not the host count. No state change is not by itself proof of a faulty port.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Rear POWER:</strong> a short tap opens the same confirmation as B3 from the Bash screen, only if SampleTERM can take temporary ownership of a dedicated Linux power-key input. In the key tester it lights red while held and blue once seen. The grab ends on exit. If the input is shared, absent, or busy, B3 remains the fallback and rear POWER retains its normal behavior; do not hold it down as a diagnostic shortcut.</p>
+<p>No automatic reports or logs. <strong>SHIFT+B1</strong> saves a UTF-8-compatible text report from any diagnostic screen to SampleTERM/log/; NETWORK DIAGNOSTICS includes all local pages and existing probe results without starting another probe. <strong>SHIFT+B2</strong> saves a 320 × 240 JPEG of any diagnostic screen to the SD card, including a clean LCD test when the guide is hidden. <strong>SHIFT+B3</strong> anywhere in SampleCHECK writes SampleTERM/log/diagnostic-all-*.txt: all eight sections, test results retained during the session, CPU/memory details and additional USB metadata. This does not start probes or capture audio. Review exports before sharing: network diagnostics can include private addresses and host names.</p>
+<p>Network diagnostics do not read or export credentials. View the connection password in the stock <strong>Developer Mode</strong> panel when needed. A wildcard socket is bound on all local addresses in that family; this does not prove access through a firewall or from the Internet. “Unknown” is used where the address assignment method cannot be established.</p>
+<p>At launch, the two-second CRT animation reveals the actual terminal, with a brief blinking SampleTERM mark. The shortcut hint is printed by the shell launcher to the terminal, above the root prompt; clear removes it from the screen. Press any panel button or move a control to skip it. The animation does not alter firmware or delay accepting input.</p>
+<h3 id="diagnose-and-recover-from-the-panel">Diagnose and recover from the panel</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>If you see…</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The computer is not seeing the MPC over USB</td>
+<td>In <strong>USB INFO</strong>, compare DEVICE/UDC and SPEED with the cable disconnected and connected. If the link comes up but remote access still fails, look at interfaces, IP addresses, routes and listeners under <strong>NETWORK DIAGNOSTICS</strong>.</td>
+</tr>
+<tr>
+<td>The microSD is missing, full or unexpectedly read-only</td>
+<td>Check the LCD mount indicator and the microSD page under <strong>STORAGE INFO</strong>. Note the mount name and remaining space before copying or exporting anything. If the card is reinserted and the indicator still reads SD:--, shut down normally and start again with the card seated.</td>
+</tr>
+<tr>
+<td>A pad, button or knob responds intermittently</td>
+<td>Watch held/released state, velocity, hit count and the last event in <strong>PAD TEST</strong> or <strong>KEYS / KNOB TEST</strong>. Compare repeated presses and save a JPEG of the result.</td>
+</tr>
+<tr>
+<td>One channel is quiet, or an input seems silent</td>
+<td>Use headphones for the L/R test, then replay a two-second capture from the built-in mic or rear line input. Try the rear L and R choices separately when checking a cable or source.</td>
+</tr>
+<tr>
+<td>The stock interface is hard to use but the developer loader still starts</td>
+<td>Use <strong>SYSTEM INFO</strong> and the internal <strong>STORAGE INFO</strong> view to establish what is readable and mounted. If your files are readable, use Bash to copy what you need onto a verified writable SD card. Inspect paths and free space first; keep the existing originals.</td>
+</tr>
+<tr>
+<td>A problem is difficult to reproduce</td>
+<td>Reproduce it once, save a screen with <strong>SHIFT+B2</strong>, then save the complete report with <strong>SHIFT+B3</strong>. Use both files to compare sessions or give someone else a concise picture of the issue.</td>
+</tr>
+</tbody></table></div>
+<h2 id="using-bash">Using Bash</h2>
+<h3 id="insert-a-command-safely">Insert a command safely</h3>
+<p><a href="assets/demo-v020/command-picker.gif">Watch the command picker on a virtual MPC Sample</a>.</p>
+<p>Press <strong>SAMPLE</strong>, turn <strong>DATA</strong> to browse A–Z, and press <strong>DATA</strong> to insert the selection at the Bash cursor. This closes the picker and restores the previous DATA character. <strong>STOP</strong> still inserts a space while browsing; <strong>PLAY</strong> while the picker is open only closes it. Once closed, check the <strong>whole</strong> command line before pressing <strong>PLAY</strong> to run it. Some presets are templates or interactive programs, not complete one-shot commands.</p>
+<p>A few read-only examples to get started:</p>
+<pre><code class="language-sh">whoami
+uname -a
+systemctl --no-pager list-units
+</code></pre>
+<h3 id="display-and-exports">Display and exports</h3>
+<p><a href="assets/demo-v020/themes.gif">Watch the LCD theme sequence on a virtual MPC Sample</a>.</p>
+<p>K1 adjusts between normal, compact and narrow text. TAP TEMPO cycles light-on-dark, dark-on-light, amber, green, ice, violet, Rose Grid, Solar Sand and Ocean LCD. Theme and command history are session-local. After <code>clear</code>, the prompt returns to the top but old output is still reachable with the fader. Inside SampleTERM, <code>systemctl</code> does not open a pager by default.</p>
+<p><strong>SHIFT+B1</strong> saves a diagnostic report in SampleCHECK or the Bash transcript and available scrollback to <code>SampleTERM/log/</code>. <strong>SHIFT+B2</strong> saves a 320×240 JPEG to <code>SampleTERM/screen/</code>. Exports happen only when requested and use UTC timestamps. Review anything you intend to share; console output can include private material.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>No launch prompt:</strong> double-check exact firmware, Developer Mode, the card root layout and whether a previous autorun is still active. The app’s B2 version screen is the quick check for which build you actually launched.</li>
+<li><strong>Terminal seems stuck in an interactive tool:</strong> prefer that tool’s documented exit (e.g. <code>q</code> for <code>less</code>); <strong>MUTE</strong> sends Ctrl+C if appropriate. <strong>SHIFT+STOP</strong> returns to the stock interface.</li>
+<li><strong>Old text remains visible:</strong> return the fader to the bottom for the live prompt. Use <code>clear</code> on v0.1.11 or later to reset the live view.</li>
+<li><strong>Export did not appear:</strong> keep the same writable card mounted in the MPC, use the appropriate SHIFT shortcut and look under the paths above.</li>
+</ul>
+</main></html>

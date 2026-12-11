@@ -1,6 +1,6 @@
-SampleTERM v0.1.12 — KLAWISZE
+SampleTERM v0.2.0 — KLAWISZE
 
-PAD BANK przełącza A -> B -> C -> A. Aktywny bank widać u góry LCD.
+PAD BANK przełącza A -> B -> C -> A. Aktywny bank pokazują diody A/B/C.
 Poniższe rzędy są w kolejności padów od 1 do 16.
 
 A        a b c d  e f g h  i j k l  m n o p
@@ -12,13 +12,47 @@ B SHIFT  Q R S T  U V W X  Y Z { }  " | ~ +
 C        1 2 3 4  5 6 7 8  9 0 - +  , . / ;
 C SHIFT  ! @ # $  % ^ & *  ( ) | _  < > ? :
 
-STOP: spacja. PLAY: Enter. ERASE: Backspace. MINUS/PLUS: kursor w lewo/prawo.
+STOP: spacja. PLAY: Enter. MINUS/PLUS: kursor w lewo/prawo.
+NOTE REPEAT: Tab (uzupełnianie w Bashu, bez Entera).
+SEQ: /. KNOB FX: -. Oba działają w każdym banku, bez SHIFT.
+ERASE: Backspace. Przytrzymanie: 600 ms pauzy, potem co 65 ms do puszczenia.
+SHIFT+PAD BANK: otwórz siatkę 4×4. Zostaje po puszczeniu SHIFT.
+Wybierz pad, by wpisać znak i zamknąć siatkę. Przytrzymaj SHIFT dla drugiej
+warstwy znaków. STOP zamyka bez wpisywania. Bank się nie zmienia.
 SHIFT (trzymaj): wielkie litery lub znaki specjalne.
 PAD FX (trzymaj): Ctrl. W banku B PAD FX + pad 2 = Ctrl+R.
 DATA: wybierz znak obrotem, wciśnij, żeby wpisać. Podgląd w prawym górnym rogu.
-SAMPLE (górny lewy guzik): otwórz albo zamknij pasek poleceń A–Z.
-SAMPLE SELECT (osobny guzik): cztery tryby RGB 16 padów. Start: płynna tęcza,
-potem pastelowa fala, kometa i wyłączenie. Ustawienie nie zapisuje się po wyjściu.
+SAMPLE (górny lewy guzik): otwórz albo zamknij pasek 50 poleceń A–Z, m.in. cd ~ i cd -.
+SHIFT+SAMPLE: SampleCHECK. DATA przewija, PLAY lub DATA otwiera. STOP cofa.
+SYSTEM INFO: firmware/build, uptime, load, RAM, kernel/architektura i nazwa OS.
+PAD TEST: velocity, liczba naciśnięć i szybkie ponowne uderzenia; B1 zeruje.
+KEYS / KNOB TEST: przyciski czerwone podczas trzymania, niebieskie po puszczeniu.
+Po kolei: FADER, MAIN, K1–K3, DATA. REC GAIN reguluje tylne wejście AUDIO IN. Wskazówki gałek i nacięcia DATA obracają się.
+STOP też można tu sprawdzić. Wyjdź z ekranu przez SHIFT+SAMPLE.
+Krótkie tylne POWER otwiera menu B3 w Bashu, jeśli aplikacja przejmie dedykowane
+wejście POWER. W testerze wtedy tylko oznacza klawisz. W innym razie użyj B3.
+LCD TEST: DATA/PLAY zmienia planszę, B1 ukrywa/pokazuje napisy, STOP cofa.
+AUDIO TEST: PLAY gra cicho L, potem R. B1 wybiera Mic (domyślnie), Line L+R, L lub R.
+B2 nagrywa 2 s do RAM i odtwarza; poprzednie ustawienie wejścia wraca przed odtworzeniem.
+Użyj słuchawek. STOP kończy próbę. Bez pliku audio. USB audio nie jest obsługiwane w testerze.
+NETWORK DIAGNOSTICS: B1 zmienia stronę, DATA przewija. ACTIVE TESTS: B2 wybiera test,
+PLAY uruchamia, B3 przerywa. Test DHCP tylko odczytuje ofertę; nie ustawia IP.
+Bez pakietów przed PLAY. Hasło tylko w stockowym
+Developer Mode (nie jest kopiowane do testera ani na kartę).
+STORAGE INFO: B1/DATA przełącza użycie /, /data i /boot na szczegóły microSD.
+USB INFO: urządzenia HOST oraz własny port DEVICE.
+SHIFT+B1: raport tekstowy z dowolnego testu (SampleTERM/log/).
+SHIFT+B3 w SampleCHECK: pełny raport TXT (osiem sekcji + dodatkowe dane), bez uruchamiania testów.
+SHIFT+B2 na każdym ekranie: JPEG w SampleTERM/screen/; nie wysyła pliku.
+Dwusekundowy start CRT można pominąć ruchem kontrolki lub wciskając przycisk.
+SAMPLE SELECT (osobny guzik): siedem ustawień LED. Start: płynna tęcza,
+potem pastelowa fala, kometa, gwiazdy, ognisko, dwukolorowy napis SampleTERM i Off.
+Pastel, kometa, gwiazdy, ognisko i napis animują też przyciski. Dioda fadera
+bierze udział w każdym trybie. Off gasi efekty, ale nie status banku.
+Cztery dolne diody mogą migać dekoracyjnie, bez uruchamiania transportu.
+SHIFT + SAMPLE SELECT: zmiana diody używanej do bieli (B, A lub tylko jednokolorowe).
+Diody A/B/C na obudowie pokazują aktywny bank. W nagłówku: SD:RW (odczyt/zapis),
+SD:RO (tylko odczyt), SD:-- (brak potwierdzonego montowania karty sesji).
 W pasku DATA obrót wybiera, wciśnięcie wstawia tekst w Bashu bez Entera.
 DATA wraca do zapamiętanej litery. STOP działa jako spacja również w pasku.
 PLAY przy otwartym pasku tylko go zamyka. Po wstawieniu polecenia PLAY je uruchamia.
@@ -27,10 +61,11 @@ MUTE: Ctrl+C. 16 LEVELS: Ctrl+R. Nawiasy i oba cudzysłowy: bank B.
 Suwak na dole: bieżący prompt. W górę: historia wyjścia.
 K1: lewo najmniejsza i węższa czcionka, środek kompaktowa, prawo normalna.
 TAP TEMPO: biały na czarnym, czarny na białym, bursztyn, zieleń,
-lodowy niebieski i fiolet. Motyw jest tylko w RAM, resetuje się po wyjściu.
-B1: instrukcja. Zmieniaj strony obrotem DATA lub klawiszami -/+; B1 albo PLAY zamyka.
-B2: nazwa, wersja i https://github.com/OSCILLUNE/SampleTERM. Ponowne B2 lub PLAY zamyka ekran.
-B3: monit wyłączenia. STOP wyłącza, PLAY anuluje. DATA wybiera obrotem i zatwierdza wciśnięciem. Domyślnie: anuluj.
+lodowy niebieski, fiolet, róż, piasek i morski LCD. Motyw resetuje się po wyjściu.
+B1: instrukcja. Zmieniaj strony obrotem DATA lub klawiszami -/+; B1 albo STOP zamyka.
+B2: nazwa, wersja i https://github.com/OSCILLUNE/SampleTERM. Ponowne B2 lub STOP zamyka ekran.
+SHIFT+B3 w Bashu: ekran Gator System Check. B3 lub STOP zamyka.
+B3: monit wyłączenia. STOP anuluje, PLAY wyłącza. DATA wybiera obrotem i zatwierdza wciśnięciem. Domyślnie: anuluj.
 SHIFT+STOP albo exit: wróć do fabrycznego interfejsu.
 
 SHIFT+B1: zapisz tekst ekranu i zachowaną historię wyjścia na karcie w SampleTERM/log/ (.txt).
@@ -39,7 +74,6 @@ Zapis następuje wyłącznie po naciśnięciu skrótu. Czas w nazwach plików: U
 Mogą zawierać prywatne dane. Przejrzyj je przed udostępnieniem.
 
 Historia komend jest dostępna tylko dla aktualnej sesji (do 200 wpisów).
-Diagnostyka USB jest wyłączona w tej wersji.
 
 UWAGA: terminal działa jako root (#). Używasz go na własną odpowiedzialność.
 Komendy mogą trwale zmienić pliki, projekty lub system MPC.

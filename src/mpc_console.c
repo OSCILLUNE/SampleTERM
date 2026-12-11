@@ -53,17 +53,7 @@ static void glyph(int x,int y,unsigned char ch,uint32_t fg,uint32_t bg) {
             paint_fb[(y+r)*LCD_W+x+c]=(FONT_S[ch-32][r] & (0x80>>c)) ? fg : bg;
 }
 extern int hw_screen_failed;
-#define SAMPLETERM_VERSION "v0.1.12"
-enum overlay { OVERLAY_NONE, OVERLAY_HELP, OVERLAY_ABOUT, OVERLAY_POWER, OVERLAY_POWER_ERROR, OVERLAY_STOPPING, OVERLAY_EGG };
-struct viewport {
-    unsigned fader, bank, help_page, theme, command_index;
-    int command_open;
-    int font_size, ctrl, power_select;
-    enum overlay overlay;
-    const char *toast;
-    struct timespec toast_until;
-    unsigned char pad_down[16];
-};
+#define SAMPLETERM_VERSION "v0.2.0"
 struct theme { const char *name; uint32_t bg, fg, cursor; };
 static const struct theme themes[]={
     {"White on black",0x070c12,0xf2f5f7,0x55e6ef},
@@ -71,17 +61,26 @@ static const struct theme themes[]={
     {"Amber CRT",0x190b03,0xffcb76,0xff9a41},
     {"Green phosphor",0x06130a,0x82f2a0,0xccffd5},
     {"Ice blue",0x081b36,0x9fe5ff,0xd4f4ff},
-    {"Violet night",0x21102d,0xf1adff,0xffd0fa}
+    {"Violet night",0x21102d,0xf1adff,0xffd0fa},
+    {"Rose grid",0x2a1021,0xffb3d2,0xffe477},
+    {"Solar sand",0x272117,0xffdfa2,0x82e4d7},
+    {"Ocean LCD",0xd3ece4,0x0c463f,0x035a49}
 };
 static const char *const command_catalog[]={
     "alias",
     "cat",
+    "cat /etc/os-release",
+    "cat /proc/uptime",
     "cd",
+    "cd -",
+    "cd ~",
     "clear",
     "command -v",
     "date",
     "df -h",
+    "df -h /boot",
     "dmesg",
+    "du -sh",
     "echo",
     "env",
     "export",
@@ -92,13 +91,19 @@ static const char *const command_catalog[]={
     "history",
     "id",
     "ip addr",
+    "ip link",
+    "ip route",
     "ls -la",
+    "lsblk",
+    "mount",
     "printf",
     "ps",
     "pwd",
     "read",
+    "readlink",
     "seq",
     "sort",
+    "ss -lntu",
     "stat",
     "systemctl --no-pager list-units",
     "systemctl status mpc-terminal-ram",
@@ -107,15 +112,17 @@ static const char *const command_catalog[]={
     "top",
     "type",
     "uname -a",
+    "uname -r",
     "uptime",
     "vi",
     "wc -l",
     "whoami",
 };
 enum { COMMAND_COUNT=sizeof command_catalog/sizeof command_catalog[0] };
+_Static_assert(COMMAND_COUNT==50, "Expected 50 SAMPLE presets");
 enum { THEME_COUNT=sizeof themes/sizeof themes[0] };
 static void text_at(int x,int y,const char *s,uint32_t fg,uint32_t bg) {
-    for(;*s && x+FONT_S_W<=320;s++,x+=FONT_S_W) glyph(x,y,*s,fg,bg);
+    for(;*s && x+FONT_S_W<=320;s++,x+=FONT_S_W) if(x>=0)glyph(x,y,*s,fg,bg);
 }
 static void centered(int y,const char *s,uint32_t fg,uint32_t bg) {
     text_at((320-(int)strlen(s)*FONT_S_W)/2,y,s,fg,bg);
@@ -124,128 +131,23 @@ static int disk(int x,int y,int cx,int cy,int r) {
     int dx=x-cx,dy=y-cy;
     return dx*dx+dy*dy<=r*r;
 }
-#define HELP_PAGES 9
+#include "panel_input.h"
+#include "check_linux.h"
+#include "check_network.h"
+#include "check_system.h"
+static struct check_net network;
+static uint64_t diag_next;
+static char check_rows[6][48];
+static int check_have_power,check_power_seen,check_power_grabbed,check_power_held;
+static const char *check_mic_status="Not run";
+static unsigned check_audio_last_input=CHECK_INPUT_COUNT;
+static const char *const check_audio_inputs[CHECK_INPUT_COUNT]={"Built-in Mic","Rear Line L+R","Rear Line L","Rear Line R"};
+static const char *check_audio_status="Ready; set a comfortable volume";
+static const char *const check_lcd_names[]={"WHITE","BLACK","RED","GREEN","BLUE","GRAYSCALE"};
 static void fill(int x,int y,int w,int h,uint32_t color) {
     for(int r=y;r<y+h;r++) for(int c=x;c<x+w;c++)paint_fb[r*LCD_W+c]=color;
 }
-static void help_step(struct viewport *v,int delta) {
-    v->help_page=(unsigned)((int)v->help_page+HELP_PAGES+delta)%HELP_PAGES;
-}
-static void draw_help(const struct viewport *v) {
-    const uint32_t bg=0x0b1624, title=0x14283b, line=0x162638;
-    const uint32_t fg=0xd7e9f4, fine=0xaac2d7, cyan=0x55e6ef, amber=0xffce70;
-    static const char *titles[HELP_PAGES]={
-        "01  KEYS","02  INFO & SAFETY","03  DISPLAY & MODIFIERS",
-        "04  BANK A","05  BANK B","06  BANK C","07  SAVE TO SD","08  ROOT TIPS","09  SAMPLE COMMANDS"
-    };
-    static const uint32_t tones[HELP_PAGES]={
-        0x55e6ef,0xffce70,0xb6abff,0x68e4b4,0x75b8ff,0xf5a1d2,0xf6b367,0x59dbe1,0x7be6bc
-    };
-    static const char *keys[][2]={
-        {"PLAY / STOP","Enter / Space"}, {"ERASE","Backspace"},
-        {"MINUS / PLUS","Left / Right"}, {"CHOP / LOOP","Up / Down (command history)"},
-        {"DATA / SAMPLE","Pick a character / command"}, {"PAD BANK","Cycle A / B / C"},
-        {"SHIFT / PAD FX","Uppercase + symbols / Ctrl"}, {"MUTE / 16 LVLS","Ctrl+C / Ctrl+R"},
-        {"B1 / B2 / B3","Help / Info / Power menu"}, {"TAP TEMPO","Cycle terminal colors"},
-        {"SHIFT+STOP","Exit to stock MPC"}
-    };
-    static const char *display[][2]={
-        {"KNOB 1","Left: tiny and narrow"},
-        {"","Middle: compact / right: normal"},
-        {"FADER","Up: history / down: live prompt"},
-        {"SHIFT","Hold for uppercase or symbols"},
-        {"PAD FX","Hold for Ctrl shortcuts"},
-        {"BANK B + PAD 2","Hold PAD FX for Ctrl+R"},
-        {"CTRL / SHIFT","Red on the HUD while held"},
-        {"BANK / LETTER","Active bank and DATA preview"},
-        {"TAP TEMPO","Six themes; resets on exit"},
-        {"SAMPLE SELECT","Rainbow / Pastel / Comet / Off"}
-    };
-    const unsigned p=v->help_page;
-    uint32_t accent=tones[p];
-    fill(0,16,320,224,bg);
-    fill(8,23,304,30,title);
-    fill(8,23,3,30,accent);
-    text_at(17,26,"SAMPLETERM / QUICK GUIDE",fine,title);
-    text_at(17,39,titles[p],accent,title);
-    for(unsigned n=0;n<HELP_PAGES;n++) fill(258+(int)n*6,41,4,4,n==p?accent:0x577084);
-    if(p==0 || p==2) {
-        const int rows=p==0?11:10, h=p==0?14:15;
-        for(int n=0;n<rows;n++) {
-            int y=57+n*h;
-            uint32_t row=n%2?bg:line;
-            const char *const *entry=p==0?keys[n]:display[n];
-            fill(8,y,304,h,row);
-            text_at(14,y+2,entry[0],accent,row);
-            text_at(110,y+2,entry[1],fg,row);
-        }
-    } else if(p==1) {
-        fill(8,57,304,24,0x473321);
-        text_at(14,63,"ROOT SHELL (#) / USE AT YOUR OWN RISK.",amber,0x473321);
-        static const char *info[]={
-            "SampleTERM itself runs from RAM.",
-            "Root commands can permanently alter",
-            "system files, projects and user data.",
-            "B3: STOP powers off. PLAY cancels.",
-            "DATA turn selects; DATA press confirms.",
-            "SHIFT+STOP or exit returns to stock.",
-            "Debug is off. Manual exports: page 7."
-        };
-        for(unsigned n=0;n<sizeof info/sizeof *info;n++)
-            text_at(14,87+(int)n*16,info[n],fg,bg);
-    } else if(p==6) {
-        static const char *lines[]={
-            "SHIFT+B1   Save terminal text as .txt",
-            "SHIFT+B2   Save the LCD image as .jpg",
-            "SD folders: SampleTERM/log or /screen",
-            "Text includes the retained scrollback.",
-            "Only saves when you press the shortcut.",
-            "Exports may contain private information.",
-            "Review the files before sharing them."
-        };
-        for(unsigned n=0;n<sizeof lines/sizeof *lines;n++)
-            text_at(14,62+(int)n*19,lines[n],n<2?accent:fg,bg);
-    } else if(p==7) {
-        text_at(14,62,"Can it install an OS now?",accent,bg);
-        text_at(14,80,"Plot twist: Linux is already running.",fg,bg);
-        fill(8,108,304,33,line);
-        text_at(14,111,"CHECK SAMPLETERM'S SERVICE (READ-ONLY)",fine,line);
-        text_at(14,126,"systemctl --no-pager status mpc-terminal-ram",accent,line);
-        text_at(14,159,"Shows whether the service is running.",fg,bg);
-        text_at(14,176,"Inspect units with systemctl list-units.",fg,bg);
-    } else if(p==8) {
-        static const char *sample_help[]={
-            "SAMPLE      Open / cancel the command bar",
-            "DATA turn   Browse commands (A to Z)",
-            "DATA press  Insert at the cursor. No Enter.",
-            "STOP        Space also works in this menu",
-            "PLAY        Run after the command bar closes",
-            "DATA returns to the previous character.",
-            "Nothing moves or reflows on the screen."
-        };
-        for(unsigned n=0;n<sizeof sample_help/sizeof *sample_help;n++)
-            text_at(14,62+(int)n*19,sample_help[n],n<3?accent:fg,bg);
-    } else {
-        const unsigned bank=p-3;
-        text_at(14,62,"PAD BANK cycles A / B / C",fine,bg);
-        text_at(14,77,"Hold SHIFT for the second mapping.",fine,bg);
-        for(unsigned half=0;half<2;half++) {
-            int y=100+(int)half*42;
-            fill(8,y,304,39,line);
-            text_at(14,y+4,half?"9-16":"1-8",accent,line);
-            text_at(14,y+22,"SHIFT",fine,line);
-            for(unsigned n=0;n<8;n++) {
-                int x=65+(int)n*28;
-                glyph(x,y+4,pad_keys[bank][0][half*8+n],fg,line);
-                glyph(x,y+22,pad_keys[bank][1][half*8+n],fg,line);
-            }
-        }
-        text_at(14,189,"Characters are shown in physical pad order.",fine,bg);
-    }
-    fill(8,211,304,1,0x405e75);
-    text_at(14,219,"DATA / - +: Pages",fine,bg);
-    text_at(178,219,"B1 / PLAY: Back",cyan,bg);
-}
+#include "help_v017.h"
 static void wave_stroke(int x,int y,int x1,int y1,uint32_t c,int thick) {
     int dx=x1-x,dy=y1-y,n=abs(dx)>abs(dy)?abs(dx):abs(dy);
     if(!n){fill(x,y,thick,thick,c);return;}
@@ -273,9 +175,151 @@ static void wordmark(int y,uint32_t white,uint32_t cyan) {
                 if(FONT_S[(unsigned char)name[i]-32][r] & (0x80>>c))
                     fill(x+(i*FONT_S_W+c)*2,y+r*2,2,2,i<6?white:cyan);
 }
-static void draw_overlay(const struct viewport *v) {
+static void draw_pad_map(const struct viewport *v,int shift) {
+    const uint32_t bg=0x0b1624, fg=0xd7e9f4, cell=0x162638, accent=0x55e6ef;
+    fill(0,16,320,224,bg);
+    char title[40];
+    snprintf(title,sizeof title,"BANK %c / %s",'A'+(int)v->bank,shift?"SHIFT LAYER":"CHOOSE A CHARACTER");
+    centered(29,title,accent,bg);
+    for(unsigned i=0;i<16;i++) {
+        const int x=28+(int)(i%4)*67, y=50+(3-(int)(i/4))*38;
+        const int ch=pad_byte(v->bank,shift,0,i);
+        char key[]={(char)ch,0}, num[4];
+        snprintf(num,sizeof num,"%u",i+1);
+        fill(x,y,62,34,cell);
+        text_at(x+4,y+3,num,0x9bb7c8,cell);
+        text_at(x+29,y+14,key,fg,cell);
+    }
+    centered(212,"PAD: Insert  /  STOP: Cancel",accent,bg);
+}
+static const char *diag_title(enum overlay overlay) {
+    static const char *const titles[]={"SAMPLECHECK","SYSTEM INFO","PAD TEST","KEYS / KNOB TEST","LCD TEST","AUDIO TEST",
+                                      "NETWORK DIAGNOSTICS","STORAGE INFO","USB INFO"};
+    return titles[(unsigned)(overlay-OVERLAY_DIAG_MENU)];
+}
+static void draw_diag(const struct viewport *v) {
+    const uint32_t bg=0x0b1624, fg=0xd7e9f4, cell=0x162638, accent=0x55e6ef, amber=0xffce70;
+    fill(0,16,320,224,bg);
+    const char *title=v->overlay==OVERLAY_CHECK_STORAGE?(v->storage_page?"STORAGE INFO / microSD":"STORAGE INFO / INTERNAL"):diag_title(v->overlay);
+    if(v->overlay==OVERLAY_CHECK_LCD) {
+        static const uint32_t colors[]={0xffffff,0x000000,0xff0000,0x00ff00,0x0000ff};
+        if(v->check_lcd<5)fill(0,0,320,240,colors[v->check_lcd]);
+        else for(int x=0;x<320;x++)fill(x,0,1,240,(uint32_t)(x*255/319)*0x010101u);
+        if(!v->lcd_help_off) {
+            const uint32_t panel=v->check_lcd<5?colors[v->check_lcd]:0x808080;
+            const uint32_t ink=(v->check_lcd==1 || v->check_lcd==4)?0xffffff:0x000000;
+            centered(8,check_lcd_names[v->check_lcd],ink,panel);
+            centered(198,"DATA / PLAY: Next   STOP: Back",ink,panel);
+            centered(214,"B1: Hide help   SHIFT+B2: Screenshot",ink,panel);
+        }
+        return;
+    }
+    centered(29,title,accent,bg);
+    if(v->overlay==OVERLAY_DIAG_MENU) {
+        for(unsigned i=0;i<CHECK_COUNT;i++) {
+            const int y=50+(int)i*18;
+            const uint32_t color=i==v->diag_select?0x23485c:cell;
+            fill(12,y,296,16,color);
+            text_at(20,y+2,diag_title(OVERLAY_DIAG_SYSTEM+(int)i),i==v->diag_select?accent:fg,color);
+        }
+        centered(198,"SHIFT+B3: Dump all diagnostics (.txt)",amber,bg);
+        centered(219,"DATA: Select / PLAY: Open / STOP: Back",accent,bg);
+        return;
+    }
+    if(v->overlay==OVERLAY_CHECK_KEYS) {
+        const struct check_panel *p=&v->check_panel;
+        for(unsigned i=0;i<CHECK_KEY_COUNT;i++) {
+            const int x=12+(int)(i%3)*101,y=44+(int)(i/3)*13;
+            text_at(x,y,check_keys[i].label,p->held[i]?0xff5159:p->keys[i]?0x75b8ff:fg,bg);
+        }
+        static const char *const labels[]={"DATA","K1","K2","K3","MAIN","FADER"};
+        static const unsigned order[]={5,4,1,2,3,0};
+        for(unsigned col=0;col<CHECK_KNOB_COUNT;col++) {
+            const unsigned i=order[col];
+            const int x=32+(int)col*51,y=164;
+            const uint32_t color=p->knobs[i]?0x75b8ff:0x9bb7c8;
+            if(i==5) {
+                fill(x-1,y-12,3,25,0x405a70);
+                fill(x-8,y+10-(int)p->values[i]*20/127,17,5,color);
+            } else {
+                for(int yy=y-12;yy<=y+12;yy++)for(int xx=x-12;xx<=x+12;xx++)
+                    if(disk(xx,yy,x,y,12))paint_fb[yy*LCD_W+xx]=
+                        disk(xx,yy,x,y,10)?0x172b3c:color;
+                const double angle=i==0?p->data_position*6.283185307/128.0:
+                    -2.35619449+p->values[i]*4.71238898/127.0;
+                if(i==0) {
+                    for(int notch=0;notch<8;notch++) {
+                        const double a=angle+notch*0.7853981634;
+                        const int x0=x+(int)round(8*sin(a)),y0=y-(int)round(8*cos(a));
+                        const int x1=x+(int)round(12*sin(a)),y1=y-(int)round(12*cos(a));
+                        wave_stroke(x0,y0,x1,y1,notch==0?color:0x09131f,notch==0?2:1);
+                    }
+                } else wave_stroke(x,y,x+(int)round(8*sin(angle)),y-(int)round(8*cos(angle)),color,2);
+            }
+            text_at(x-(int)strlen(labels[i])*FONT_S_W/2,179,labels[i],color,bg);
+        }
+        char line[48];
+        if(p->value<128 && p->last)snprintf(line,sizeof line,"LAST: %s = %u",p->last,p->value);
+        else snprintf(line,sizeof line,"LAST: %s",p->last?p->last:"--");
+        text_at(12,194,line,fg,bg);
+        text_at(12,208,check_power_seen?"REAR POWER: event seen":
+            check_power_grabbed?"REAR POWER: tap to test; no action":check_have_power?"REAR POWER: passive; may shut down":"REAR POWER: no exposed key event",check_power_held?0xff5159:check_power_seen?0x75b8ff:amber,bg);
+        centered(225,"SHIFT+SAMPLE: Back / SHIFT+B1/B2: Save",accent,bg);
+        return;
+    }
+    if(v->overlay==OVERLAY_CHECK_AUDIO) {
+        text_at(14,53,"PLAY: LEFT, then RIGHT test tone",fg,bg);
+        text_at(14,70,check_audio_status,accent,bg);
+        char source[45];
+        snprintf(source,sizeof source,"B1: Source  <%s>",check_audio_inputs[v->audio_input]);
+        text_at(14,94,source,fg,bg);
+        text_at(14,112,"B2: Record 2 sec / replay from RAM",fg,bg);
+        text_at(14,132,check_mic_status,accent,bg);
+        text_at(14,166,"Use headphones. Output level is fixed.",fg,bg);
+        text_at(14,186,"Rear Line only: adjust REC GAIN on MPC",fg,bg);
+        centered(215,"STOP: Silence and back",accent,bg);
+        return;
+    }
+    if(v->overlay==OVERLAY_CHECK_NET) {
+        for(unsigned i=0;i<6;i++)text_at(8,52+(int)i*21,check_rows[i],i?fg:amber,bg);
+        if(v->net_page==NET_PROBES)centered(183,"B2: Choose Test / PLAY: Run / B3: Cancel",accent,bg);
+        centered(204,"B1: Next page / DATA: Scroll",accent,bg);
+        centered(220,"STOP: Back / SHIFT+B1/B2: Save",accent,bg);
+        return;
+    }
+    if(v->overlay>=OVERLAY_CHECK_NET) {
+        for(unsigned i=0;i<6;i++)if(check_rows[i][0])
+            text_at(18,56+(int)i*22,check_rows[i],fg,bg);
+        if(v->overlay==OVERLAY_CHECK_STORAGE)centered(195,"B1 / DATA: Internal or microSD",accent,bg);
+        centered(215,"STOP: Back",accent,bg);
+        return;
+    }
+    if(v->overlay==OVERLAY_DIAG_SYSTEM) {
+        for(unsigned i=0;i<6;i++)text_at(18,53+(int)i*23,check_rows[i],i?fg:amber,bg);
+        centered(218,"STOP: Back / SHIFT+B1/B2: Save",accent,bg);
+        return;
+    }
+    for(unsigned i=0;i<16;i++) {
+        const struct diag_pad *p=&v->diag_pads.pad[i];
+        const int x=13+(int)(i%4)*74, y=50+(3-(int)(i/4))*35;
+        const uint32_t color=v->pad_down[i]?0x28594c:cell;
+        char line[24];
+        fill(x,y,70,31,color);
+        snprintf(line,sizeof line,"PAD %02u%s",i+1,p->rapid?" *":"");
+        text_at(x+4,y+2,line,p->rapid?amber:accent,color);
+        snprintf(line,sizeof line,"V%03u x%04u",p->velocity,p->hits);
+        text_at(x+4,y+17,line,fg,color);
+    }
+    char summary[48];
+    snprintf(summary,sizeof summary,"Last: %02u   Rapid <=80 ms: %u",v->diag_pads.last,v->diag_pads.rapid_total);
+    centered(195,summary,fg,bg);
+    centered(215,"B1: Reset  /  STOP: Back",accent,bg);
+}
+static void draw_overlay(const struct viewport *v,int shift) {
     if(v->overlay==OVERLAY_NONE)return;
     if(v->overlay==OVERLAY_HELP){draw_help(v);return;}
+    if(v->overlay==OVERLAY_PAD_MAP){draw_pad_map(v,shift);return;}
+    if(v->overlay>=OVERLAY_DIAG_MENU){draw_diag(v);return;}
     const uint32_t bg=0x11233d, fg=0xd7e9f4, fine=0x9bb7c8, cyan=0x55e6ef;
     for(int y=54;y<196;y++) for(int x=24;x<296;x++)
         paint_fb[y*LCD_W+x]=(x==24||x==295||y==54||y==195)?cyan:bg;
@@ -283,9 +327,9 @@ static void draw_overlay(const struct viewport *v) {
         text_at(31,58,"ABOUT / OSCILLUNE",fine,bg);
         wave_logo(121,75,cyan);
         wordmark(120,0xe8f2f7,cyan);
-        centered(146,SAMPLETERM_VERSION,fg,bg);
+        centered(146,SAMPLETERM_VERSION " / SAMPLECHECK",fg,bg);
         centered(162,"https://github.com/OSCILLUNE/SampleTERM",cyan,bg);
-        centered(180,"B2 / PLAY: Back",fine,bg);
+        centered(180,"B2 / STOP: Back",fine,bg);
         return;
     }
     if(v->overlay==OVERLAY_EGG) {
@@ -303,7 +347,7 @@ static void draw_overlay(const struct viewport *v) {
         centered(136,"Status: delicious.",0xffce70,bg);
         centered(150,"Download ArpeggiGator:",fine,bg);
         centered(163,"https://github.com/OSCILLUNE/ArpeggiGator",cyan,bg);
-        centered(180,"B3 / PLAY: Back",fine,bg);
+        centered(180,"B3 / STOP: Back",fine,bg);
         return;
     }
     for(int y=65;y<105;y++) for(int x=135;x<188;x++) {
@@ -315,12 +359,12 @@ static void draw_overlay(const struct viewport *v) {
     if(v->overlay==OVERLAY_STOPPING){centered(113,"Powering off...",fg,bg);return;}
     if(v->overlay==OVERLAY_POWER_ERROR) {
         centered(113,"Could not power off",fg,bg);
-        centered(160,"PLAY: Back     B3: Retry",fine,bg);
+        centered(160,"STOP: Back     B3: Retry",fine,bg);
         return;
     }
     centered(113,"Power off the MPC?",fg,bg);
     centered(131,v->power_select?"  CANCEL    [POWER OFF]":"[CANCEL]      POWER OFF",cyan,bg);
-    centered(154,"PLAY: Cancel   STOP: Off",fg,bg);
+    centered(154,"STOP: Cancel   PLAY: Power off",fg,bg);
     centered(174,"DATA: Select / Confirm",fine,bg);
 }
 static void glyph_compact(int x,int y,unsigned char ch,uint32_t fg,uint32_t bg) {
@@ -370,14 +414,49 @@ static void draw_command_bar(const struct viewport *v,int cursor_y,int pitch) {
     snprintf(counter,sizeof counter,"%02u/%02u",v->command_index+1,(unsigned)COMMAND_COUNT);
     text_at(280,y+6,counter,dim,bg);
 }
+/* Render the CRT startup in-place. No asset decoding, disk I/O, or delay of input. */
+static void draw_splash(unsigned ms) {
+    if(ms>=2000)return;
+    for(int y=0;y<LCD_H;y++)for(int x=0;x<LCD_W;x++) {
+        const int dx=abs(x-160),dy=abs(y-120);
+        uint32_t px=0x020608;
+        if(ms<520) {
+            unsigned w=ms<180?2:2+(ms-180)*158/340;
+            if(dx<=(int)w && dy<=(ms<180?1:2))
+                px=dy==0?0xcfffe9:0x328c69;
+        } else {
+            const int limit=2+(int)((ms-520)*118/500);
+            if(dy<=limit) {
+                if(ms<1030)px=(y%3==0)?0x093122:0x102f23;
+                else {
+                    int reveal=18+(int)((ms-1030)*222/860);
+                    if(y<reveal) {
+                        px=paint_fb[y*LCD_W+x];
+                        if(y%3==0 && ms<1780)px=((px&0xfefefe)>>1)+((px&0xfcfcfc)>>2);
+                    } else px=(y%3==0)?0x071410:0x0b2018;
+                }
+            }
+        }
+        paint_fb[y*LCD_W+x]=px;
+    }
+    if(ms>=1320 && ms<1870 && ((ms-1320)/110)%2==0) {
+        const char tag[]="SampleTERM";
+        const int right=312-(int)(sizeof tag-1)*FONT_S_W;
+        for(unsigned i=0;i<sizeof tag-1;i++)
+            for(int y=0;y<FONT_S_H;y++)for(int x=0;x<FONT_S_W;x++)
+                if(FONT_S[(unsigned char)tag[i]-32][y]&(0x80>>x))
+                    paint_fb[(220+y)*LCD_W+right+i*FONT_S_W+x]=0x82f2a0;
+    }
+}
 static void draw(struct term *t,const struct viewport *v) {
     const struct theme *th=&themes[v->theme];
     const uint32_t fg=th->fg, muted=0x9ebbd0, cyan=0x55e6ef;
     for(int y=0;y<240;y++) for(int x=0;x<320;x++)
         paint_fb[y*LCD_W+x]=y<16 ? 0x11233d : th->bg;
-    const char bank[]={"ABC"[v->bank],0};
-    int hx=hud(4,"BANK=",muted);
-    hx=hud(hx,bank,cyan);
+    const char *sd=v->sd_badge==SD_BADGE_RW?"RW":v->sd_badge==SD_BADGE_RO?"RO":"--";
+    const uint32_t sd_color=v->sd_badge==SD_BADGE_RW?0x82f2a0:v->sd_badge==SD_BADGE_RO?0xffce70:muted;
+    int hx=hud(4,"SD:",muted);
+    hx=hud(hx,sd,sd_color);
     hx=hud(hx," B1=HELP B2=INFO B3=OFF",muted);
     const char picker_label[]="DATA: LETTER=";
     const int picker_x=308-hud(-1,picker_label,muted);
@@ -412,15 +491,16 @@ static void draw(struct term *t,const struct viewport *v) {
     int cursor=(int)t->history_count+t->row-first;
     if(v->fader<=2 && t->cursor && cursor>=0 && cursor<rows && t->col>=0 && t->col<TERM_COLS)
         for(int x=0;x<char_w-1;x++) paint_fb[(18+cursor*pitch+pitch-1)*LCD_W+4+t->col*char_w+x]=th->cursor;
-    draw_overlay(v);
+    draw_overlay(v,t->shift);
     if(v->command_open && v->overlay==OVERLAY_NONE) {
         int screen_y=(v->fader<=2 && cursor>=0 && cursor<rows)?18+cursor*pitch:-1;
         draw_command_bar(v,screen_y,pitch);
     }
-    if(v->toast) {
+    if(v->toast && !(v->overlay==OVERLAY_CHECK_LCD && v->lcd_help_off)) {
         fill(7,210,306,25,0x16394a);
         centered(217,v->toast,0xbdf5fc,0x16394a);
     }
+    if(v->splash_ms)draw_splash(v->splash_ms);
     static uint32_t last[240][320];
     static int initial=1;
     int x0=320,y0=240,x1=0,y1=0;
@@ -439,7 +519,6 @@ static void draw(struct term *t,const struct viewport *v) {
     hw_screen_flush(x0,y0,x1,y1);
     if(hw_screen_failed) running=0;
 }
-enum { CURSOR_LEFT=256, CURSOR_RIGHT, CURSOR_UP, CURSOR_DOWN, REQUEST_POWEROFF, EXPORT_TEXT, EXPORT_SCREEN, CYCLE_THEME, INSERT_COMMAND, CYCLE_PAD_LIGHTS };
 static int request_poweroff(void) {
     pid_t p=fork();
     if(p<0)return -1;
@@ -455,7 +534,7 @@ static int request_poweroff(void) {
 }
 static int valid_catalog_text(const char *entry,size_t length) {
     return length>0 && length<=35 &&
-        strspn(entry,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -")==length;
+        strspn(entry,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -/~")==length;
 }
 static void send_pty(int fd,const void *p,size_t n) {
     const unsigned char *b=p;
@@ -472,102 +551,6 @@ static void cursor_pty(int fd,int action) {
     static const char directions[]="DCAB";
     const char seq[]={27,'[',directions[action-CURSOR_LEFT]};
     send_pty(fd,seq,sizeof seq);
-}
-static int accept_midi(struct term *t, struct parser *p, unsigned char c, unsigned char *down, struct viewport *view) {
-    if(!feed(p,c)) return -1;
-    int st=p->msg[0], k=p->msg[1], v=p->msg[2];
-    if(st==0xb0 && k==20) {view->fader=(unsigned)v;return -1;}
-    if(st==0xb0 && k==16) {
-        if(v<=31)view->font_size=2;
-        else if(v>=88)view->font_size=0;
-        else if(v>=36 && v<=82)view->font_size=1;
-        return -1;
-    }
-    if(st==0xb0 && k==100 && v) {
-        if(view->overlay==OVERLAY_POWER) {view->power_select=v<=64;return -1;}
-        if(view->overlay==OVERLAY_HELP) {help_step(view,v<=64?1:-1);return -1;}
-        if(view->overlay==OVERLAY_NONE) {
-            const int delta=v<=64?v:v-128;
-            if(view->command_open) {
-                int next=((int)view->command_index+delta)%COMMAND_COUNT;
-                view->command_index=(unsigned)(next<0?next+COMMAND_COUNT:next);
-                return -1;
-            }
-            return term_input(t,TERM_ROTATE,delta);
-        }
-        return -1;
-    }
-    /* Pads are on MIDI channel 10; button note numbers can overlap. */
-    if(st==0x99 || st==0x89) {
-        int pad=pad_index(k);
-        if(pad<0)return -1;
-        int press=st==0x99 && v!=0, was=view->pad_down[pad];
-        view->pad_down[pad]=press;
-        return press && !was && view->overlay==OVERLAY_NONE ? pad_byte(view->bank,t->shift,view->ctrl,(unsigned)pad) : -1;
-    }
-    if(st!=0x90 && st!=0x80) return -1;
-    int press=st==0x90 && v!=0, was=down[k]; down[k]=press;
-    if(k==49) return term_input(t,TERM_SHIFT,press);
-    if(k==1) {view->ctrl=press;return -1;}
-    if(!press || was) return -1;
-    if(view->overlay==OVERLAY_STOPPING)return -1;
-    if(view->overlay!=OVERLAY_POWER && view->overlay!=OVERLAY_POWER_ERROR && t->shift) {
-        if(k==12)return EXPORT_TEXT;
-        if(k==13)return EXPORT_SCREEN;
-        if(k==14) {
-            view->overlay=view->overlay==OVERLAY_EGG?OVERLAY_NONE:OVERLAY_EGG;
-            return -1;
-        }
-    }
-    if(view->overlay==OVERLAY_EGG) {
-        if(k==14 || k==82)view->overlay=OVERLAY_NONE;
-        return -1;
-    }
-    if(view->overlay==OVERLAY_POWER) {
-        if(k==14 || k==82) view->overlay=OVERLAY_NONE;
-        else if(k==81 || (k==111 && view->power_select))return REQUEST_POWEROFF;
-        else if(k==111)view->overlay=OVERLAY_NONE;
-        return -1;
-    }
-    if(view->overlay==OVERLAY_POWER_ERROR) {
-        if(k==82)view->overlay=OVERLAY_NONE;
-        else if(k==14){view->power_select=0;view->overlay=OVERLAY_POWER;}
-        return -1;
-    }
-    if(view->overlay==OVERLAY_HELP) {
-        if(k==12 || k==82) view->overlay=OVERLAY_NONE;
-        else if(k==54 || k==111) help_step(view,1);
-        else if(k==55) help_step(view,-1);
-        return -1;
-    }
-    if(view->overlay==OVERLAY_ABOUT) {
-        if(k==13 || k==82)view->overlay=OVERLAY_NONE;
-        return -1;
-    }
-    switch(k) {
-    case 6: view->command_open=!view->command_open;view->toast=NULL;return -1;
-    case 36: return CYCLE_PAD_LIGHTS;
-    case 53: return CYCLE_THEME;
-    case 12: view->command_open=0;view->help_page=0;view->overlay=OVERLAY_HELP;return -1;
-    case 13: view->command_open=0;view->overlay=OVERLAY_ABOUT;return -1;
-    case 14: view->command_open=0;view->power_select=0;view->overlay=OVERLAY_POWER;return -1;
-    case 111:
-        if(view->command_open){view->command_open=0;return INSERT_COMMAND;}
-        return pad_ctrl(term_input(t,TERM_DATA,0),view->ctrl);
-    case 35: view->bank=(view->bank+1)%PAD_BANK_COUNT;return -1;
-    case 75: return CURSOR_UP;
-    case 43: return 3; /* MUTE: Ctrl+C */
-    case 40: return 18; /* 16 LEVELS: Ctrl+R */
-    case 74: return CURSOR_DOWN;
-    case 82:
-        if(view->command_open){view->command_open=0;return -1;}
-        return term_input(t,TERM_PLAY,0);
-    case 9: return term_input(t,TERM_BACKSPACE,0);
-    case 55: return CURSOR_LEFT;
-    case 54: return CURSOR_RIGHT;
-    case 81: if(t->shift){running=0;return -1;} return pad_ctrl(32,view->ctrl);
-    }
-    return -1;
 }
 static int terminal_open_root_shell(pid_t *child) {
     if(getuid()!=0 || geteuid()!=0) {errno=EPERM;return -1;}
@@ -641,16 +624,139 @@ static int write_text(FILE *f,const struct term *t) {
     }
     return 0;
 }
-static int export_save(const char *card,const struct stat *original,const struct term *t,int jpg) {
+static const char *verified_card(const char *card,const struct stat *original) {
+    struct stat fresh;
+    return card && lstat(card,&fresh)==0 && S_ISDIR(fresh.st_mode) &&
+        fresh.st_dev==original->st_dev && fresh.st_ino==original->st_ino ? card : NULL;
+}
+static enum sd_badge read_sd_badge(const char *card,const struct stat *original) {
+    const char *path=verified_card(card,original);
+    struct statvfs sv;
+    if(!path || statvfs(path,&sv)<0)return SD_BADGE_NONE;
+    return sv.f_flag&ST_RDONLY?SD_BADGE_RO:SD_BADGE_RW;
+}
+static void report_line(FILE *f,const char *s) {
+    for(const unsigned char *p=(const unsigned char *)s;*p;p++)
+        fputc(*p==9?' ':*p>=32 && *p<127?*p:'?',f);
+    fputc('\n',f);
+}
+static void report_rows(FILE *f,char rows[6][48]) {
+    for(unsigned i=0;i<6;i++)if(rows[i][0])report_line(f,rows[i]);
+}
+static int write_diag_section(FILE *f,const struct viewport *v,const char *card,enum overlay section) {
+    char rows[6][48]={{0}};
+    switch(section) {
+    case OVERLAY_DIAG_MENU:
+        fprintf(f,"Selected: %s\n",diag_title(OVERLAY_DIAG_SYSTEM+(int)v->diag_select));
+        for(unsigned i=0;i<CHECK_COUNT;i++)report_line(f,diag_title(OVERLAY_DIAG_SYSTEM+(int)i));
+        break;
+    case OVERLAY_DIAG_SYSTEM:
+        check_system(0,card,rows);report_rows(f,rows);
+        break;
+    case OVERLAY_DIAG_PADS:
+        fprintf(f,"Rapid re-strikes (<=80ms): %u\n",v->diag_pads.rapid_total);
+        for(unsigned i=0;i<16;i++){
+            const struct diag_pad *p=&v->diag_pads.pad[i];
+            fprintf(f,"Pad %02u: hits %u, velocity %u, rapid %u, %s\n",i+1,p->hits,p->velocity,p->rapid,
+                v->pad_down[i]?"held":"released");
+        }
+        break;
+    case OVERLAY_CHECK_KEYS:
+        for(unsigned i=0;i<CHECK_KEY_COUNT;i++)fprintf(f,"%s: %s\n",check_keys[i].label,
+            v->check_panel.held[i]?"held":v->check_panel.keys[i]?"seen":"not seen");
+        for(unsigned i=0;i<CHECK_KNOB_COUNT;i++){
+            fprintf(f,"%s: %s",check_knobs[i].label,v->check_panel.knobs[i]?"seen":"not seen");
+            if(v->check_panel.knobs[i])fprintf(f,", %s %u",i?"value":"MIDI delta byte",v->check_panel.values[i]);
+            fputc('\n',f);
+        }
+        fprintf(f,"Rear POWER: %s\n",check_power_seen?"event seen":check_have_power?"not seen":"no exposed event");
+        break;
+    case OVERLAY_CHECK_LCD:
+        fprintf(f,"Pattern: %s\nGuide: %s\nThis report does not inspect the panel.\n",
+            check_lcd_names[v->check_lcd],v->lcd_help_off?"hidden":"visible");
+        break;
+    case OVERLAY_CHECK_AUDIO:
+        report_line(f,check_audio_device_label());
+        report_line(f,check_audio_status);
+        if(check_audio_last_input<CHECK_INPUT_COUNT)
+            fprintf(f,"Input test (%s): ",check_audio_inputs[check_audio_last_input]);
+        else fprintf(f,"Input test: ");
+        report_line(f,check_mic_status);
+        report_line(f,"Audio samples are not included.");
+        break;
+    case OVERLAY_CHECK_NET:
+        for(unsigned i=0;i<NET_PAGES;i++){
+            struct net_text data;
+            const char *title=check_net_collect(&network,i,v->net_probe,&data);
+            fprintf(f,"[%s]\n",title);
+            for(unsigned j=0;j<data.count;j++)report_line(f,data.lines[j]);
+            fputc('\n',f);
+        }
+        break;
+    case OVERLAY_CHECK_STORAGE:
+        for(unsigned i=0;i<2;i++) {
+            fprintf(f,"[%s]\n",i?"microSD":"Internal storage");
+            check_storage(i,card,rows);report_rows(f,rows);fputc('\n',f);
+        }
+        break;
+    case OVERLAY_CHECK_USB:check_usb(rows);report_rows(f,rows);break;
+    default:return -1;
+    }
+    return ferror(f)?-1:0;
+}
+static int write_diag_report(FILE *f,const struct viewport *v,const char *card,const char *date,int all) {
+    fprintf(f,"SampleTERM %s / SampleCHECK / %s\nUTC: %s\n\n",SAMPLETERM_VERSION,
+            all?"ALL DIAGNOSTICS":diag_title(v->overlay),date);
+    if(!all)return write_diag_section(f,v,card,v->overlay);
+    fprintf(f,"Read-only snapshot. No probes or recording were started.\n"
+              "May contain local addresses and host names. Review before sharing.\n");
+    for(unsigned i=0;i<CHECK_COUNT;i++) {
+        const enum overlay section=OVERLAY_DIAG_SYSTEM+(int)i;
+        fprintf(f,"\n== %s ==\n",diag_title(section));
+        if(write_diag_section(f,v,card,section)<0)return -1;
+    }
+    fprintf(f,"\n== EXTRA SYSTEM DETAILS ==\nCPUs online: %ld\nPage size: %ld bytes\n",
+            sysconf(_SC_NPROCESSORS_ONLN),sysconf(_SC_PAGESIZE));
+    FILE *mem=fopen("/proc/meminfo","r");
+    if(mem) {
+        char line[128];
+        while(fgets(line,sizeof line,mem)) {
+            if(strncmp(line,"SwapTotal:",10) && strncmp(line,"SwapFree:",9) && strncmp(line,"Buffers:",8) &&
+               strncmp(line,"Cached:",7) && strncmp(line,"Dirty:",6))continue;
+            line[strcspn(line,"\r\n")]=0;report_line(f,line);
+        }
+        fclose(mem);
+    }
+    struct usb_udc u={0};usb_udc_scan("/sys",&u);
+    fprintf(f,"USB peripheral controllers: %u\n",u.count);
+    if(u.count) {
+        fprintf(f,"UDC driver: "); report_line(f,u.driver[0]?u.driver:"not reported");
+        const char *const fields[]={"maximum_speed","current_speed","state"};
+        for(unsigned i=0;i<sizeof fields/sizeof *fields;i++) {
+            char attr[48];
+            if(usb_attr("/sys/class/udc",u.id,fields[i],attr,sizeof attr)) {
+                fprintf(f,"UDC %s: ",fields[i]);report_line(f,attr);
+            }
+        }
+        struct usb_functions fn={0};
+        (void)usb_configfs("/sys",&u,&fn);
+        for(unsigned i=0;i<fn.count;i++){fprintf(f,"Gadget function: ");report_line(f,fn.names[i]);}
+    }
+    return ferror(f)?-1:0;
+}
+static int export_save(const char *card,const struct stat *original,const struct term *t,
+                       const struct viewport *v,int mode) {
+    const int jpg=mode==EXPORT_SCREEN,all=mode==EXPORT_ALL;
     int dir=export_dir(card,original,jpg);
     if(dir<0)return -1;
     char date[24],name[80];
     time_t ts=time(NULL);
     struct tm utc;
     if(!gmtime_r(&ts,&utc)||!strftime(date,sizeof date,"%Y%m%d-%H%M%SZ",&utc))strcpy(date,"undated");
+    const int report=!jpg && v->overlay>=OVERLAY_DIAG_MENU;
     int fd=-1;
     for(unsigned i=0;i<100;i++) {
-        snprintf(name,sizeof name,"%s-%s-%02u.%s",jpg?"screen":"session",date,i,jpg?"jpg":"txt");
+        snprintf(name,sizeof name,"%s-%s-%02u.%s",jpg?"screen":all?"diagnostic-all":report?"diagnostic":"session",date,i,jpg?"jpg":"txt");
         fd=openat(dir,name,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);
         if(fd>=0 || errno!=EEXIST)break;
     }
@@ -658,7 +764,7 @@ static int export_save(const char *card,const struct stat *original,const struct
     FILE *f=fdopen(fd,"wb");
     int ok=-1;
     if(f) {
-        ok=jpg?write_jpg(f):write_text(f,t);
+        ok=jpg?write_jpg(f):report?write_diag_report(f,v,verified_card(card,original),date,all):write_text(f,t);
         if(fflush(f)!=0 || fsync(fd)!=0)ok=-1;
         if(fclose(f)!=0)ok=-1;
     } else close(fd);
@@ -679,6 +785,11 @@ static int expire_toast(struct viewport *v) {
     v->toast=NULL;
     return 1;
 }
+static uint64_t monotonic_ms(void) {
+    struct timespec t;
+    if(clock_gettime(CLOCK_MONOTONIC,&t)!=0)return 0;
+    return (uint64_t)t.tv_sec*1000+(uint64_t)t.tv_nsec/1000000;
+}
 int main(int argc,char **argv) {
     const char *card=argc==2?argv[1]:NULL;
     struct stat card_id={0},media_id={0};
@@ -695,24 +806,60 @@ int main(int argc,char **argv) {
     int light_fd=open_control_surface(SNDRV_RAWMIDI_STREAM_OUTPUT);
     struct pad_lights lights={0};
     struct viewport view={0};
+    view.sd_badge=read_sd_badge(card,&card_id);
+    uint64_t sd_badge_next=0;
+    int power_fd=check_power_open(&check_power_grabbed);
+    check_have_power=power_fd>=0;
+    uint64_t power_down_at=0;
+    int audio_mic=0,mic_phase=0;uint64_t audio_start=0;
+    pid_t audio_pid=-1;
+    uint64_t audio_deadline=0;
+    enum overlay prior=OVERLAY_NONE;
     while(running) {
         struct term t; struct parser p={0}; unsigned char down[128]={0};
         term_init(&t);
         pid_t child=-1; int master=terminal_open_root_shell(&child);
         if(master<0) {perror("root shell PTY");break;}
+        const uint64_t splash_start=monotonic_ms();
+        int splashing=splash_start!=0;
+        view.splash_ms=splashing?1:0;
         draw(&t,&view);
         unsigned scan=0;
         while(running) {
             if(kbd<0 && (++scan%5)==0) {kbd=keyboard_open();if(kbd>=0) memset(&key_state,0,sizeof key_state);}
-            struct pollfd f[3]={{master,POLLIN,0},{input,POLLIN,0},{kbd,POLLIN,0}};
+            struct pollfd f[4]={{master,POLLIN,0},{input,POLLIN,0},{kbd,POLLIN,0},{power_fd,POLLIN,0}};
+            pad_lights_set_bank(&lights,view.bank);
             pad_lights_tick(light_fd,&lights);
             const int animating=light_fd>=0&&(lights.mode!=LIGHT_OFF||lights.off<lights.count);
-            int rc=poll(f,3,animating?PAD_LIGHT_MS:200);
+            int rc=poll(f,4,panel_timeout(&view,monotonic_ms(),animating?PAD_LIGHT_MS:splashing?50:200));
             if(rc<0 && errno==EINTR) continue;
             if(rc<0) break;
             if(waitpid(child,NULL,WNOHANG)==child) {child=-1;break;}
             if((f[0].revents & (POLLERR|POLLNVAL)) || (f[1].revents & (POLLHUP|POLLERR|POLLNVAL))) break;
             int repaint=expire_toast(&view);
+            if(f[3].revents&POLLIN) {
+                struct input_event ev[16];
+                ssize_t n=read(power_fd,ev,sizeof ev);
+                for(size_t i=0;n>0 && i<(size_t)n/sizeof *ev;i++) {
+                    if(ev[i].type==EV_SYN && ev[i].code==SYN_DROPPED) {
+                        power_down_at=0;check_power_held=0;continue;
+                    }
+                    if(ev[i].type!=EV_KEY || ev[i].code!=KEY_POWER || ev[i].value==2)continue;
+                    if(ev[i].value==1) {
+                        power_down_at=view.overlay==OVERLAY_NONE?monotonic_ms():0;
+                        if(view.overlay==OVERLAY_CHECK_KEYS)check_power_seen=check_power_held=1;
+                    } else {
+                        check_power_held=0;
+                        if(check_power_grabbed && power_down_at && monotonic_ms()-power_down_at<=1000 &&
+                           panel_rear_power(&view)){splashing=0;view.splash_ms=0;view.toast=NULL;}
+                        power_down_at=0;
+                    }
+                    repaint=1;
+                }
+            }
+            if(f[3].revents&(POLLERR|POLLNVAL|POLLHUP)) {
+                close(power_fd);power_fd=-1;check_have_power=check_power_grabbed=check_power_held=0;power_down_at=0;repaint=1;
+            }
             if(f[0].revents&POLLIN) {
                 unsigned char buf[4096]; ssize_t n=read(master,buf,sizeof buf);
                 if(n>0){
@@ -724,15 +871,53 @@ int main(int argc,char **argv) {
                 else if(n==0 || (errno!=EAGAIN && errno!=EINTR)) break;
             } else if(f[0].revents&POLLHUP) break;
             if(f[1].revents&POLLIN) {
+                splashing=0;view.splash_ms=0;
                 unsigned char buf[256]; ssize_t n=read(input,buf,sizeof buf);
                 for(ssize_t i=0;i<n;i++) {
-                    int ch=accept_midi(&t,&p,buf[i],down,&view);
+                    const enum overlay before=view.overlay;
+                    int ch=accept_midi(&t,&p,buf[i],down,&view,monotonic_ms());
+                    if(before!=view.overlay)view.toast=NULL;
+                    if(ch==REQUEST_EXIT){running=0;break;}
+                    if(ch==CHECK_NET_START){view.net_offset=0;check_net_start(&network,view.net_probe);}
+                    if(ch==CHECK_NET_STOP)check_net_stop(&network);
+                    if(ch==CHECK_AUDIO_NEXT && audio_pid<0) {
+                        view.audio_input=(view.audio_input+1)%CHECK_INPUT_COUNT;
+                    }
+                    if((ch==CHECK_AUDIO_PLAY || ch==CHECK_AUDIO_MIC) && audio_pid<0) {
+                        audio_mic=ch==CHECK_AUDIO_MIC;mic_phase=0;
+                        audio_start=monotonic_ms();
+                        if(audio_mic)check_audio_last_input=view.audio_input;
+                        audio_pid=audio_mic?check_input_start((enum check_input_source)view.audio_input):check_audio_start();
+                        audio_deadline=audio_start+(audio_mic?9000:4500);
+                        if(audio_mic) {
+                            check_mic_status=audio_pid>=0?"Recording ... feed a signal now":
+                                errno==ENOTSUP?"Inputs unavailable in this emulator":
+                                errno==EBUSY?"Audio input route is busy":
+                                errno==ENODATA?"Analog input route unavailable":
+                                "No verified onboard capture";
+                        } else check_audio_status=audio_pid>=0?"Preparing output; wait for L / R...":
+                            errno==ENODEV?"No onboard playback listed":
+                            errno==EEXIST?"Multiple outputs; test skipped":"Could not start audio test";
+                    }
+                    if(ch==CHECK_AUDIO_STOP && audio_pid>0) {
+                        kill(audio_pid,SIGKILL);
+                        while(waitpid(audio_pid,NULL,0)<0 && errno==EINTR){}
+                        audio_pid=-1;
+                        if(audio_mic)check_mic_status=check_input_finish()<0?"Route not restored; return to stock":"Canceled";
+                        else check_audio_status="Canceled";
+                    }
                     if(ch==CYCLE_PAD_LIGHTS) {
                         lights.mode=(lights.mode+1)%LIGHT_COUNT;
+                        lights.frame=0;
                         lights.next=0;
                         pad_lights_tick(light_fd,&lights);
                         if(!view.command_open)show_toast(&view,light_fd>=0?
                             pad_light_labels[lights.mode]:"Pad lights unavailable");
+                    } else if(ch==CYCLE_LED_DIE) {
+                        static const char *const led_palette[]={ "White LEDs: die B", "White LEDs: die A", "White LEDs: single-color only" };
+                        lights.white_die=(lights.white_die+1u)%3u;
+                        if(lights.mode!=LIGHT_OFF)lights.next=0;
+                        if(!view.command_open)show_toast(&view,led_palette[lights.white_die]);
                     } else if(ch==INSERT_COMMAND) {
                         if(tcgetpgrp(master)==child) {
                             const char *entry=command_catalog[view.command_index];
@@ -747,21 +932,28 @@ int main(int argc,char **argv) {
                     } else if(ch==CYCLE_THEME) {
                         view.theme=(view.theme+1)%THEME_COUNT;
                         if(!view.command_open)show_toast(&view,themes[view.theme].name);
-                    } else if(ch==EXPORT_TEXT || ch==EXPORT_SCREEN) {
+                    } else if(ch==EXPORT_TEXT || ch==EXPORT_SCREEN || ch==EXPORT_ALL) {
                         const int jpg=ch==EXPORT_SCREEN;
                         if(jpg){view.toast=NULL;draw(&t,&view);}
-                        int ok=export_save(card,&card_id,&t,jpg);
+                        int ok=export_save(card,&card_id,&t,&view,ch);
                         show_toast(&view,ok<0?"Could not save to SD":
-                            jpg?"LCD screenshot saved to SD":"Session text saved to SD");
+                            jpg?"LCD screenshot saved to SD":ch==EXPORT_ALL?"All diagnostics saved to SD":view.overlay>=OVERLAY_DIAG_MENU?
+                            "Diagnostic report saved to SD":"Session text saved to SD");
                     } else if(ch==REQUEST_POWEROFF) {
                         view.overlay=OVERLAY_STOPPING;draw(&t,&view);
                         if(request_poweroff()<0)view.overlay=OVERLAY_POWER_ERROR;
                     } else if(ch>=CURSOR_LEFT && ch<=CURSOR_DOWN) cursor_pty(master,ch);
-                    else if(ch>=0) {unsigned char b=(unsigned char)ch;send_pty(master,&b,1);}
+                    else if(ch>=0 && ch<256) {unsigned char b=(unsigned char)ch;send_pty(master,&b,1);}
                 }
                 repaint=1;
             }
+            if(!running)break;
+            if(panel_repeat(&view,monotonic_ms())>=0) {
+                const unsigned char backspace=127;
+                send_pty(master,&backspace,1);
+            }
             if(f[2].revents&POLLIN) {
+                splashing=0;view.splash_ms=0;repaint=1;
                 struct input_event ev[32];
                 ssize_t n=read(kbd,ev,sizeof ev);
                 for(size_t i=0;n>0 && i<(size_t)n/sizeof *ev;i++) {
@@ -780,12 +972,89 @@ int main(int argc,char **argv) {
                 }
             }
             if(f[2].revents & (POLLERR|POLLNVAL|POLLHUP)) {close(kbd);kbd=-1;}
+            const uint64_t now=monotonic_ms();
+            if(now>=sd_badge_next) {
+                const enum sd_badge current=read_sd_badge(card,&card_id);
+                sd_badge_next=now+1000u;
+                if(current!=view.sd_badge){view.sd_badge=current;repaint=1;}
+            }
+            if(splashing) {
+                if(now-splash_start>=2000){splashing=0;view.splash_ms=0;}
+                else view.splash_ms=(unsigned)(now-splash_start)+1;
+                repaint=1;
+            }
+            if(view.overlay==OVERLAY_CHECK_NET) {
+                if(check_net_poll(&network))repaint=1;
+                if(repaint)diag_next=0;
+            }
+            if((view.overlay==OVERLAY_DIAG_SYSTEM || view.overlay==OVERLAY_CHECK_STORAGE) && repaint)diag_next=0;
+            if(view.overlay!=prior) {
+                if(prior==OVERLAY_CHECK_NET)check_net_stop(&network);
+                if(view.overlay==OVERLAY_DIAG_SYSTEM || view.overlay>=OVERLAY_CHECK_NET)diag_next=0;
+                prior=view.overlay;
+                repaint=1;
+            }
+            if(audio_pid>0) {
+                if(audio_mic && !mic_phase && now-audio_start>=2250) {
+                    check_mic_status="Playing recording ... listen";mic_phase=1;repaint=1;
+                }
+                int status;pid_t done=waitpid(audio_pid,&status,WNOHANG);
+                if(done==audio_pid || (done<0 && errno==ECHILD)) {
+                    const int rc=done==audio_pid && WIFEXITED(status)?WEXITSTATUS(status):-1;
+                    const char *result;
+                    switch(rc) {
+                    case 0:result=audio_mic?"Done. Did you hear the input?":"Done. Did you hear both channels?";break;
+                    case CHECK_PCM_OPEN:result="Cannot open onboard audio";break;
+                    case CHECK_PCM_PARAMS:result="ALSA rejected audio format";break;
+                    case CHECK_PCM_BUSY:result="Audio device is busy";break;
+                    case CHECK_MIC_ROUTE:result="Unable to switch analog input";break;
+                    case CHECK_MIC_SILENT:result="No clear signal from selected input";break;
+                    case CHECK_MIC_RESTORE:result="Input route restoration needed a retry";break;
+                    default:result="Audio test failed while streaming";break;
+                    }
+                    if(audio_mic)check_mic_status=check_input_finish()<0?"Route not restored; return to stock":result;
+                    else check_audio_status=result;
+                    audio_pid=-1;repaint=1;
+                } else if(view.overlay!=OVERLAY_CHECK_AUDIO || now>=audio_deadline) {
+                    kill(audio_pid,SIGKILL);
+                    while(waitpid(audio_pid,NULL,0)<0 && errno==EINTR){}
+                    audio_pid=-1;
+                    const char *result=view.overlay==OVERLAY_CHECK_AUDIO?"Audio test timed out":"Stopped";
+                    if(audio_mic)check_mic_status=check_input_finish()<0?"Route not restored; return to stock":result;
+                    else check_audio_status=result;
+                    repaint=1;
+                }
+            }
+            if(view.overlay==OVERLAY_DIAG_SYSTEM || view.overlay>=OVERLAY_CHECK_NET) {
+                if(!diag_next || now>=diag_next) {
+                    if(view.overlay==OVERLAY_DIAG_SYSTEM)check_system(0,NULL,check_rows);
+                    else {
+                        memset(check_rows,0,sizeof check_rows);
+                        if(view.overlay==OVERLAY_CHECK_NET) {
+                            unsigned limit=check_net_show(&network,view.net_page,view.net_offset,view.net_probe,check_rows);
+                            if(view.net_offset>limit)view.net_offset=limit;
+                        }
+                        if(view.overlay==OVERLAY_CHECK_USB)check_usb(check_rows);
+                        if(view.overlay==OVERLAY_CHECK_STORAGE)
+                            check_storage(view.storage_page,verified_card(card,&card_id),check_rows);
+                    }
+                    diag_next=now+1000;
+                    repaint=1;
+                }
+            } else diag_next=0;
             if(repaint) draw(&t,&view);
         }
         close(master);
         if(child>0) {kill(child,SIGHUP);while(waitpid(child,NULL,0)<0 && errno==EINTR){}}
         break; /* exit or Ctrl-D returns to stock, never autologs in again */
     }
+    check_net_stop(&network);
+    if(power_fd>=0)close(power_fd);
+    if(audio_pid>0) {
+        kill(audio_pid,SIGKILL);
+        while(waitpid(audio_pid,NULL,0)<0 && errno==EINTR){}
+    }
+    if(check_input_finish()<0)fputs("Could not restore audio input route\n",stderr);
     pad_lights_off(light_fd,&lights);
     if(light_fd>=0)close(light_fd);
     close(input);

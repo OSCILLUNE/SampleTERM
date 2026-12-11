@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An unofficial Linux terminal mod for the AKAI MPC Sample. Type with the pads.">
+<meta name="description" content="Pad-operated root Bash and on-device SampleCHECK diagnostics for AKAI MPC Sample firmware 1.4.0.8.">
 <meta name="theme-color" content="#0b1624">
+<link rel="icon" href="data:,">
 <title>SampleTERM · OSCILLUNE</title>
 <link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/terminal-motion.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap site-head">
-  <div style="display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap">
+  <div class="studio-brand">
     <a class="brand" href="#content">Sample<span>TERM</span></a>
-    <a style="display:inline-flex" href="https://oscillune.github.io/"><img src="assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
+    <a class="studio-link" href="https://oscillune.github.io/"><img src="assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
   </div>
-  <nav aria-label="Main"><a href="#installation">Install</a><a href="#manual">Manual</a><a href="#screens">Screens</a><a href="#download">Download</a><a href="#videos">Videos</a><a href="https://github.com/OSCILLUNE/SampleTERM">GitHub</a></nav>
+  <nav aria-label="Main"><a href="#installation">Install</a><a href="#manual">Controls</a><a href="#samplecheck">SampleCHECK</a><a href="#whats-new">What’s new</a><a href="#screens">Demos</a><a href="#download">Download</a><a href="https://github.com/OSCILLUNE/SampleTERM">GitHub</a></nav>
 </header>
 <main id="content" class="wrap">
   <section class="hero" aria-labelledby="headline">
@@ -24,11 +24,12 @@
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> LINUX TERMINAL MOD FOR AKAI MPC SAMPLE</p>
       <h1 id="headline">A real root shell.<br><span>On your MPC.</span></h1>
       <p class="intro">Run Bash, type with the pads, pick commands with DATA, and scroll through output with the fader.</p>
-      <div class="actions"><a class="button primary" href="#download">Download</a><a class="button" href="#screens">Watch the terminal ↓</a></div>
-      <p class="meta">v0.1.12 <span>/</span> Firmware 1.4.0.8 <span>/</span> Official Developer Mode</p>
+      <div class="actions"><a class="button primary" href="#download">Download</a><a class="button" href="#launch-demos">Watch the terminal ↓</a></div>
+      <p class="meta">v0.2.0 <span>/</span> Firmware 1.4.0.8 <span>/</span> Official Developer Mode</p>
+      <p class="support-links">Support SampleTERM: <a href="https://ko-fi.com/arpeggigator">Ko-fi</a> · <a href="https://github.com/sponsors/OSCILLUNE">GitHub Sponsors</a></p>
     </div>
     <figure class="hero-art">
-      <img class="brand-art" src="assets/sampleterm-banner.webp" width="900" height="600" fetchpriority="high" alt="SampleTERM: root Bash on the AKAI MPC Sample, with its terminal mascot">
+      <img class="brand-art" src="assets/sampleterm-banner.webp" width="1536" height="1024" fetchpriority="high" alt="SampleTERM: root Bash on the AKAI MPC Sample, with the terminal and SampleCHECK mascots">
       <figcaption><span>OSCILLUNE / SampleTERM</span><span>TYPE WITH THE PADS.</span></figcaption>
     </figure>
   </section>
@@ -39,52 +40,212 @@
     <p class="eyebrow">01 / INSTALLATION</p>
     <h2>One SD card. No firmware flash.</h2>
     <p class="muted">Use firmware <strong>1.4.0.8</strong> with official Developer Mode. Back up the card, move any existing active autorun aside, and copy the contents of the SD ZIP.</p>
-    <a class="text-link" href="https://github.com/OSCILLUNE/SampleTERM/blob/main/docs/USER-MANUAL.md#install-launch-exit">Read installation and rollback →</a>
+    <a class="text-link" href="user-manual.html#install-launch-exit">Read installation and rollback →</a>
   </section>
+
+
+    <div id="launch-demos" class="demo-strip" aria-label="First look">
+      <p class="eyebrow">First look</p><p class="demo-strip-intro">Real v0.2.0 footage: startup, pad keyboard, display themes and the full panel.</p>
+      <div class="demo-grid">
+      <figure class="demo-card">
+        <img src="assets/demo-v020/crt.png" width="320" height="240" loading="lazy" decoding="async" alt="CRT startup on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>CRT startup</figcaption>
+        <p class="demo-note">From the CRT sweep to the live Bash prompt.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/crt.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/char-grid.png" width="320" height="240" loading="lazy" decoding="async" alt="Pad character grid on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>Pad character grid</figcaption>
+        <p class="demo-note">Pick / from the 4×4 grid, then check free space on the root filesystem.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/char-grid.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/themes.png" width="320" height="240" loading="lazy" decoding="async" alt="LCD themes on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>LCD themes</figcaption>
+        <p class="demo-note">Switch display palettes with TAP TEMPO.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/themes.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/pad-lights.png" width="640" height="360" loading="lazy" decoding="async" alt="Pad and panel effects on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>Pad and panel effects</figcaption>
+        <p class="demo-note">Cycle pad effects with SAMPLE SELECT and change LCD themes with TAP TEMPO.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/pad-lights.gif">Open GIF ↗</a></div>
+      </figure>
+      </div>
+    </div>
 
   <section id="manual" class="section">
     <p class="eyebrow">02 / INTERFACE & CONTROLS</p>
     <h2>Play the keyboard.</h2>
     <div class="feature-grid">
-      <article><h3>Type on pads</h3><p>Three keyboard banks cover letters, digits and symbols. Use DATA to pick a single character or browse the 37 presets under SAMPLE.</p></article>
-      <article><h3>See more output</h3><p>Move the fader for scrollback, K1 for text size and TAP TEMPO for six display themes. <code>clear</code> returns the live prompt to the top.</p></article>
-      <article><h3>Export on demand</h3><p>Use SHIFT+B1 for a text transcript and SHIFT+B2 for a JPEG. Files go onto the SD card only when you request them.</p></article>
+      <article><h3>Type on pads</h3><p>Three keyboard banks cover letters, digits and symbols. Use DATA to pick a single character or browse the presets under SAMPLE.</p><p>In v0.2.0, <kbd>NOTE REPEAT</kbd> sends Tab, <kbd>SEQ</kbd> types <code>/</code> and <kbd>KNOB FX</kbd> types <code>-</code>. Hold <kbd>ERASE</kbd> to repeat; <kbd>SHIFT</kbd> + <kbd>PAD BANK</kbd> opens the character picker.</p></article>
+      <article><h3>See more output</h3><p>Move the fader for scrollback, K1 for text size and TAP TEMPO for six display themes (nine in the development build). <code>clear</code> returns the live prompt to the top.</p></article>
+      <article><h3>Export on demand</h3><p>Use SHIFT+B1 for a transcript and SHIFT+B2 for a JPEG. The development build also exports individual SampleCHECK reports and a combined diagnostic TXT. Files go onto the SD card only when you request them.</p></article>
     </div>
-    <a class="text-link" href="https://github.com/OSCILLUNE/SampleTERM/blob/main/docs/USER-MANUAL.md">Read setup and the full control map →</a>
+    <a class="text-link" href="user-manual.html">Read setup and the full control map →</a>
+  </section>
+
+
+    <div id="classic-demos" class="demo-strip" aria-label="Terminal basics">
+      <p class="eyebrow">Terminal basics</p><p class="demo-strip-intro">Classic terminal recordings, with a look at the new LCD test.</p>
+      <div class="demo-grid">
+      <figure class="demo-card">
+        <img src="assets/demo/vi.png" width="320" height="240" loading="lazy" decoding="async" alt="Typing in vi in the v0.1.12 emulator recording">
+        <figcaption>Typing in vi</figcaption>
+        <p class="demo-note">Edit a file with the MPC pad keyboard.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo/vi.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo/scrollback.png" width="320" height="240" loading="lazy" decoding="async" alt="Fader scrollback in the v0.1.12 emulator recording">
+        <figcaption>Fader scrollback</figcaption>
+        <p class="demo-note">Scroll through output in the green phosphor theme.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo/scrollback.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/lcd.png" width="320" height="240" loading="lazy" decoding="async" alt="LCD test on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>LCD test</figcaption>
+        <p class="demo-note">Inspect the grayscale gradient and toggle the on-screen guide.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/lcd.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo/history-search.png" width="320" height="240" loading="lazy" decoding="async" alt="Bash reverse search in the v0.1.12 emulator recording">
+        <figcaption>Bash reverse search</figcaption>
+        <p class="demo-note">Use Ctrl+R to cycle through matching commands.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo/history-search.gif">Open GIF ↗</a></div>
+      </figure>
+      </div>
+    </div>
+
+  <section id="samplecheck" class="section check-feature" aria-labelledby="samplecheck-heading">
+    <div class="check-lead">
+      <div>
+        <p class="eyebrow">ON-DEVICE DIAGNOSTICS / v0.2.0</p>
+        <h2 id="samplecheck-heading">Meet <span class="samplecheck-cyan">Sample</span>CHECK.</h2>
+        <p>Hold <kbd>SHIFT</kbd> and tap <kbd>SAMPLE</kbd>. Eight diagnostics live on the same display as Bash.</p>
+      </div>
+      <aside class="report-callout"><span class="eyebrow">ONE REPORT ON YOUR SD</span><strong>SHIFT + B3</strong><p>Save all eight checks and extra system details in one text file. Save the exact LCD view separately with SHIFT+B2.</p></aside>
+    </div>
+    <div class="feature-grid check-grid">
+      <article><h3>USB or remote access dropping out?</h3><p>Compare the MPC’s own USB controller and link speed before and after connecting. Check the IP, routes and listeners if the link is up but remote access still fails.</p></article>
+      <article><h3>Not sure where your files went?</h3><p>Read the internal mounts and card details separately. Confirm the card is writable and has space. If the stock loader and your files are still accessible, copy critical files to SD from Bash without a computer connection.</p></article>
+      <article><h3>Isolate a hardware symptom.</h3><p>See pad velocity and repeats, verify keys and knobs on-screen, check LCD colors, and listen to a quiet stereo test or your own two-second mic or line capture.</p></article>
+    </div>
+    <p class="muted">The audio capture stays in RAM. Review screenshots and reports before sharing: they may contain private information.</p>
+  </section>
+
+
+    <div id="diagnostic-demos" class="demo-strip" aria-label="Diagnostics on the LCD">
+      <p class="eyebrow">Diagnostics on the LCD</p><p class="demo-strip-intro">SampleCHECK diagnostics alongside the live Bash process monitor.</p>
+      <div class="demo-grid">
+      <figure class="demo-card">
+        <img src="assets/demo-v020/samplecheck.png" width="320" height="240" loading="lazy" decoding="async" alt="SampleCHECK menu on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>SampleCHECK menu</figcaption>
+        <p class="demo-note">Open the on-device diagnostics with SHIFT + SAMPLE.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/samplecheck.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/controls.png" width="320" height="240" loading="lazy" decoding="async" alt="Keys and knobs on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>Keys and knobs</figcaption>
+        <p class="demo-note">Watch live button states and control movements on the LCD.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/controls.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo/top.png" width="320" height="240" loading="lazy" decoding="async" alt="Live process monitor in the v0.1.12 emulator recording">
+        <figcaption>Live process monitor</figcaption>
+        <p class="demo-note">Watch top update in the white-on-black theme.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo/top.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/usb.png" width="320" height="240" loading="lazy" decoding="async" alt="USB information on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>USB information</figcaption>
+        <p class="demo-note">Inspect the virtual device and host views separately.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/usb.gif">Open GIF ↗</a></div>
+      </figure>
+      </div>
+    </div>
+
+  <section id="whats-new" class="section" aria-labelledby="whats-new-heading">
+    <p class="eyebrow">03 / CHANGELOG</p>
+    <h2 id="whats-new-heading">What’s new since the first beta.</h2>
+    <p class="muted"><strong>v0.2.0</strong> compared with the <a href="https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12">first public beta, v0.1.12</a>.</p>
+    <div class="feature-grid">
+      <article><h3>Faster typing</h3><p>NOTE REPEAT sends Tab. SEQ and KNOB FX type <code>/</code> and <code>-</code> in any bank. Hold ERASE for keyboard-style repeat. SHIFT+PAD BANK opens a character grid that stays open after you release SHIFT. The Bash welcome line shows the command and diagnostics shortcuts and can be cleared. The picker now has 50 presets, including <code>cd ~</code> and <code>cd -</code>.</p></article>
+      <article><h3>SampleCHECK on the panel</h3><p>SHIFT+SAMPLE opens eight checks. The pad test tracks velocity, hit counts and fast repeats. The control test shows live keys, rear POWER where available, fader and digital knobs. The LCD test cycles six patterns with hints you can hide. The audio test plays a quiet left/right tone or records and replays two seconds from the mic or the rear line input in RAM.</p></article>
+      <article><h3>System, storage &amp; USB</h3><p>Inspect firmware, uptime, load, RAM, kernel and OS. Check internal mounts and available space separately from microSD capacity, label, filesystem and mount mode. USB Info separates host devices from the MPC’s own device-side connection, speed and gadget functions.</p></article>
+      <article><h3>Network &amp; reports</h3><p>See interface and link status, known address assignment, routes, DNS, listeners, services and hosts. Run selected connectivity checks only on demand; the DHCP probe looks for an offer without assigning an address. SHIFT+B1 saves an individual report, SHIFT+B2 saves a JPEG, and SHIFT+B3 in SampleCHECK exports all eight checks plus extra details to one TXT without starting a test.</p></article>
+      <article><h3>CRT intro, themes &amp; pad lights</h3><p>A skippable two-second CRT startup and three more display themes: Rose Grid, Solar Sand and Ocean LCD. SAMPLE SELECT adds Starfield, Campfire and a two-color SampleTERM scroller as the last animation before Off. The buttons now show a Pastel wave matched to nearby pad colors, an orthogonal Comet trail echoed by two fixed transport columns, Starfield twinkles, a Campfire glow that fades toward the top, and a chase around the SampleTERM scroll. The RGB fader light joins every animation.</p></article>
+      <article><h3>Clearer controls &amp; help</h3><p>Physical A/B/C lights show the character bank; the LCD header shows the session SD mount state. Eleven Help pages with a control map, export and safety tips, and a QR link to SampleCHECK. STOP closes Help, About and the Gator screen; PLAY no longer acts as Back there. B3 and a short rear POWER press can open the same power menu where supported: STOP cancels, PLAY powers off.</p></article>
+    </div>
+    <p class="muted">Tested in the 1.4.0.8 emulator; the owner also approved the SD build on their own MPC Sample. Built-in microphone playback and the RGB fader LED were checked on that device.</p>
   </section>
 
   <section id="screens" class="section">
-    <p class="eyebrow">03 / LCD GALLERY</p>
-    <h2>See the shell in action.</h2>
-    <div class="lcd-pair">
-      <figure>
-        <div class="hero-bezel"><div class="screen-label"><span>01 / TERMINAL LOOP</span><span>ANIMATED DEMO</span></div><img id="terminal-demo" src="assets/terminal-loop-still.png" width="320" height="240" loading="lazy" alt="Animated Bash session: check the sampler’s snack status, run a short pad-check loop, then clear the display"></div>
-        <figcaption><span>Snack-powered Bash.</span> A playful animated demo, not a hardware recording.</figcaption>
-        <div class="demo-actions"><button type="button" class="button" id="terminal-motion" aria-controls="terminal-demo" hidden>Play animation</button><a class="text-link" href="assets/terminal-loop.gif" download>Download the GIF ↓</a></div>
+    <p class="eyebrow">04 / LCD GALLERY</p>
+    <h2>Sample<span class="sampleterm-cyan">TERM</span> in action.</h2>
+    <p class="muted">Real sessions captured from the virtual MPC Sample. Updated clips start automatically; press Pause on any card to stop it.</p>
+
+    <div id="new-demos" class="demo-strip" aria-label="More from v0.2.0">
+      <div class="demo-grid">
+      <figure class="demo-card">
+        <img src="assets/demo-v020/command-picker.png" width="320" height="240" loading="lazy" decoding="async" alt="50-command picker on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>50-command picker</figcaption>
+        <p class="demo-note">Pick cat /etc/os-release with DATA, then press PLAY to show the OS details.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/command-picker.gif">Open GIF ↗</a></div>
       </figure>
-      <figure id="interface">
-        <div class="hero-bezel"><div class="screen-label"><span>02 / LCD · 320 × 240</span><span>ACTUAL QA</span></div><a href="assets/hero-session.png"><img src="assets/hero-session.png" width="320" height="240" loading="lazy" alt="Original virtual MPC Sample screen capture showing the root shell, Linux version, RAM filesystem and active terminal service"></a></div>
-        <figcaption><span>Original QA capture.</span> Bash running on the virtual MPC Sample display.</figcaption>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/pad-test.png" width="320" height="240" loading="lazy" decoding="async" alt="Pad test on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>Pad test</figcaption>
+        <p class="demo-note">See the pad state, velocity and hit count.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/pad-test.gif">Open GIF ↗</a></div>
       </figure>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/save-report.png" width="320" height="240" loading="lazy" decoding="async" alt="Report to SD on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>Report to SD</figcaption>
+        <p class="demo-note">Capture a combined diagnostic TXT from SampleCHECK.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/save-report.gif">Open GIF ↗</a></div>
+      </figure>
+      <figure class="demo-card">
+        <img src="assets/demo-v020/tab-check.png" width="320" height="240" loading="lazy" decoding="async" alt="Tab at the prompt on the virtual MPC Sample during a real v0.2.0 session">
+        <figcaption>Tab at the prompt</figcaption>
+        <p class="demo-note">Turn ech into echo with NOTE REPEAT, then run echo ok and see the result.</p>
+        <div class="demo-actions"><a class="text-link" href="assets/demo-v020/tab-check.gif">Open GIF ↗</a></div>
+      </figure>
+      </div>
     </div>
+
     <details class="gallery">
-      <summary>Show three more LCD captures</summary>
+      <summary>More LCD captures from earlier builds</summary>
       <div class="screen-grid">
-        <figure><a href="assets/on-device-help.png"><img src="assets/on-device-help.png" width="320" height="240" loading="lazy" alt="B1 quick guide explaining the SAMPLE command picker"></a><figcaption>B1 on-device manual</figcaption></figure>
-        <figure><a href="assets/violet-theme.png?v=2"><img src="assets/violet-theme.png?v=2" width="320" height="240" loading="lazy" alt="Violet night theme: a Bash transcript with a four-pad check, tempo and a joke from the gator"></a><figcaption>Violet night · rendered Bash transcript</figcaption></figure>
-        <figure><a href="assets/hero-session-alt.png"><img src="assets/hero-session-alt.png" width="320" height="240" loading="lazy" alt="Actual Linux session with the SAMPLE picker highlighting top"></a><figcaption>Command picker on the live shell</figcaption></figure>
+        <figure><a href="assets/hero-session.png"><img src="assets/hero-session.png" width="320" height="240" loading="lazy" alt="Bash command output from a real virtual MPC Sample terminal session"></a><figcaption>Interactive root Bash · v0.1.12</figcaption></figure>
+        <figure><a href="assets/pad-map-v0.1.13.png"><img src="assets/pad-map-v0.1.13.png" width="320" height="240" loading="lazy" alt="SampleTERM v0.1.13 character picker with sixteen pads in a grid"></a><figcaption>v0.1.13 development preview: character picker</figcaption></figure>
+        <figure><a href="assets/on-device-help.png"><img src="assets/on-device-help.png" width="320" height="240" loading="lazy" alt="B1 quick guide explaining the SAMPLE command picker"></a><figcaption>B1 on-device manual · v0.1.12</figcaption></figure>
+        <figure><a href="assets/violet-theme.png"><img src="assets/violet-theme.png" width="320" height="240" loading="lazy" alt="Rendered Bash transcript in the violet night theme"></a><figcaption>Violet night · rendered Bash transcript</figcaption></figure>
+        <figure><a href="assets/hero-session-alt.png"><img src="assets/hero-session-alt.png" width="320" height="240" loading="lazy" alt="Actual Linux session with the SAMPLE picker highlighting top"></a><figcaption>Command picker · v0.1.12</figcaption></figure>
+      </div>
+
+      <div class="legacy-demos">
+        <figure>
+          <div class="hero-bezel"><div class="screen-label"><span>TERMINAL LOOP</span><span>ILLUSTRATION</span></div><img id="terminal-demo" src="assets/terminal-loop-still.png" width="320" height="240" loading="lazy" alt="Playful illustrated terminal output about snacks and a pad check"></div>
+          <figcaption>Snack-powered Bash. A hand-made animation, not an emulator or hardware recording.</figcaption>
+          <div class="demo-actions"><button type="button" class="button" id="terminal-motion" aria-controls="terminal-demo" hidden>Play animation</button><a class="text-link" href="assets/terminal-loop.gif">Open the illustration GIF ↗</a></div>
+        </figure>
       </div>
     </details>
   </section>
 
-  <section id="download" class="section">
-    <p class="eyebrow">04 / DOWNLOAD</p>
-    <h2>Pick the right firmware.</h2>
+  <section id="download" class="section" aria-labelledby="download-heading">
+    <p class="eyebrow">05 / DOWNLOAD</p>
+    <h2 id="download-heading">Pick the right firmware.</h2>
     <div class="download-card">
-      <div><p class="eyebrow">SD-CARD PACKAGE</p><h3>SampleTERM v0.1.12</h3><p>AKAI MPC Sample <strong>1.4.0.8</strong> · Official Developer Mode</p><p class="meta">1.4.0.8 passed emulator QA and an owner-reported on-device test. Firmware 1.3 is not supported.</p></div>
-      <div class="download-action"><a class="button primary" href="https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SampleTERM-v0.1.12.zip">Download SD ZIP ↗</a><a class="text-link" href="https://github.com/OSCILLUNE/SampleTERM/blob/main/docs/DOWNLOADS.md">Package and checksum guide →</a></div>
+      <div><p class="eyebrow">SD-CARD PACKAGE</p><h3>v0.2.0 — Release</h3><p>SampleTERM with SampleCHECK · AKAI MPC Sample <strong>1.4.0.8</strong> · Official Developer Mode</p></div>
+      <div class="download-action"><a class="button primary" href="https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.2.0/SampleTERM-v0.2.0.zip">Download SD ZIP ↗</a><a class="text-link" href="https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.2.0/SHA256SUMS">SHA256SUMS ↗</a></div>
     </div>
-    <p class="muted">Use the SD ZIP, not the autogenerated source archive. Physical confirmation is from one MPC Sample; USB keyboard support is not established. <a href="https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12">Release notes, checksums and source</a>.</p>
+    <div class="download-card">
+      <div><p class="eyebrow">PREVIOUS PUBLIC VERSION</p><h3>v0.1.12 — Public beta</h3><p>Early build without SampleCHECK.</p></div>
+      <div class="download-action"><a class="button" href="https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SampleTERM-v0.1.12.zip">Download public beta ↗</a></div>
+    </div>
+    <p class="muted">Firmware 1.3.0.12 is not supported. Use the SD ZIP, not the source archive.</p>
+    <a class="text-link" href="downloads.html">Downloads, checksums and corresponding source →</a>
   </section>
 <!-- YT-WIDGET:START -->
   <section id="videos" class="section" aria-labelledby="videos-title">
@@ -100,7 +261,7 @@
 <!-- YT-WIDGET:END -->
 
   <section id="arpeggigator" class="section" aria-labelledby="arpeggigator-title">
-    <p class="eyebrow">06 / ALSO BY OSCILLUNE</p>
+    <p class="eyebrow">07 / ALSO BY OSCILLUNE</p>
     <a class="related-card" href="https://oscillune.github.io/ArpeggiGator/">
       <img src="assets/arpeggigator-banner.webp" width="500" height="333" loading="lazy" decoding="async" alt="">
       <div>
@@ -112,5 +273,7 @@
   </section>
 </main>
 <footer class="wrap footer"><span>SampleTERM by OSCILLUNE · Unofficial AKAI MPC Sample software</span><nav aria-label="Project links"><a href="https://github.com/OSCILLUNE/SampleTERM/blob/main/LICENSE">GPL-3.0-or-later</a><a href="https://github.com/OSCILLUNE/SampleTERM/tree/main/licenses">Notices</a><a href="https://oscillune.github.io/ArpeggiGator/">ArpeggiGator ↗</a></nav></footer>
+<script defer src="assets/demos.js"></script>
+<script defer src="assets/terminal-motion.js"></script>
 </body>
 </html>

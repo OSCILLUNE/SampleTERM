@@ -7,4 +7,5 @@ export PS1='# '
 # SampleTERM uses its own fader for scrollback; do not make systemctl start less by default.
 export SYSTEMD_PAGER=cat
 unset BASH_ENV ENV PROMPT_COMMAND CDPATH
+printf '%s\n' 'SAMPLE = CMD SELECT | SHIFT + SAMPLE = DIAGNOSTICS'
 exec "$d/bash.bin" --noprofile --norc -i

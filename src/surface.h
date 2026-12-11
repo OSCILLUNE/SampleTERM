@@ -43,7 +43,7 @@ static inline void pad_color_msg(unsigned char out[12], int pad, int red, int gr
 {
     const unsigned char message[12] = {
         0xf0, 0x47, 0x7f, 0x5c, 0x65, 0x00, 0x04,
-        (unsigned char)(pad & 15), (unsigned char)(red & 127),
+        (unsigned char)(pad==16?16:(pad & 15)), (unsigned char)(red & 127),
         (unsigned char)(green & 127), (unsigned char)(blue & 127), 0xf7
     };
     memcpy(out, message, sizeof message);
