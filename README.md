@@ -14,7 +14,7 @@
 
 [User manual](https://oscillune.github.io/SampleTERM/user-manual.html) · [Project site](https://oscillune.github.io/SampleTERM/) · [Public SD-card ZIP v0.2.0](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.2.0/SampleTERM-v0.2.0.zip) · [Changelog](CHANGELOG.md)
 
-[Install](#installation) · [Watch demos](#interface) · [SampleCHECK](#samplecheck) · [Controls](#controls) · [Download](#download)
+[Install](#installation) · [Watch demos](#interface) · [SampleCHECK](#samplecheck) · [Controls](#controls) · [Keyboard banks](#keyboard-banks) · [Download](#download)
 
 **Support SampleTERM:** [Ko-fi](https://ko-fi.com/arpeggigator) · [GitHub Sponsors](https://github.com/sponsors/OSCILLUNE)
 
@@ -100,28 +100,114 @@ Hold **SHIFT** and tap **SAMPLE**. Check why a computer is not seeing the MPC ov
 
 In SampleCHECK, **SHIFT+B3** saves a single report covering all eight areas. **SHIFT+B2** saves the LCD as a JPEG. Review exported names and network details before sharing.
 
+<div align="center">
+
+<a href="docs/assets/demo-v020/controls.gif"><img src="docs/assets/demo-v020/controls.gif" alt="Live button presses and knob movement in SampleCHECK" width="300"></a>
+<a href="docs/assets/demo-v020/save-report.gif"><img src="docs/assets/demo-v020/save-report.gif" alt="SampleCHECK saves a complete diagnostic report to the SD card" width="300"></a>
+
+<em>SampleCHECK: test the physical controls · export the full report (emulator captures).</em>
+
+</div>
+
 [Open the SampleCHECK manual](docs/USER-MANUAL.md#samplecheck)
 
 ## Controls
 
-This table describes the v0.2.0 build.
+These controls apply in Bash unless noted. SampleCHECK and open menus have their own controls.
 
-| Control | What it does |
+### Typing & editing
+
+| Control | Action |
 |---|---|
-| Pads / PAD BANK | Type letters, numbers and symbols across three banks |
-| NOTE REPEAT / SEQ / KNOB FX | Tab / `/` / `-` in any bank |
-| ERASE / SHIFT+PAD BANK | Backspace with repeat / open a selectable pad map |
-| SHIFT+SAMPLE | Open SampleCHECK: system, storage, pads, controls, LCD, audio, network and USB |
-| SAMPLE / DATA / PLAY | Browse 50 presets, insert without Enter, then run when ready |
-| Fader / K1 / TAP TEMPO | Scroll through output, resize the font and change the screen theme |
-| B1 / B2 / B3 | Help, version info and the power menu |
-| SAMPLE SELECT | Cycle six pad/panel/fader effects, then Off |
-| SHIFT+STOP / exit | Return to the stock interface |
-| SHIFT+B1 / SHIFT+B2 | Export terminal text or a SampleCHECK report / save a JPEG to SD |
-| SHIFT+B3 in SampleCHECK | Dump all eight diagnostics and extra details to a single TXT |
-| Rear POWER / B3 | Open the same power menu from Bash when a dedicated rear power event is available; B3 remains the fallback |
+| PAD BANK | Cycle through the A/B/C character banks. |
+| Pads 1–16 | Type the character shown in the active bank. |
+| DATA | Turn to choose a character; press to insert it. |
+| SHIFT | Hold for uppercase letters or alternate symbols. |
+| PAD FX | Hold for Ctrl combinations. |
+| STOP | Insert a space in Bash. |
+| PLAY | Send Enter in Bash. |
+| ERASE | Delete the previous character; hold to repeat. |
+| NOTE REPEAT | Send Tab for Bash completion. |
+| SEQ | Type `/` in any bank, without SHIFT. |
+| KNOB FX | Type `-` in any bank, without SHIFT. |
+| SHIFT+PAD BANK | Open the 4×4 character picker. Tap a pad to insert; STOP cancels. |
 
-[Full control map and gallery](docs/USER-MANUAL.md)
+### Navigation & commands
+
+| Control | Action |
+|---|---|
+| MINUS | Move the cursor left. |
+| PLUS | Move the cursor right. |
+| CHOP | Move up; at the Bash prompt, recall an older command. |
+| LOOP | Move down; at the Bash prompt, recall a newer command. |
+| MUTE | Send Ctrl+C. |
+| 16 LEVELS | Send Ctrl+R to search Bash history. |
+| Fader | Move up to scroll through output. Bottom returns to live output. |
+| SAMPLE | Open or close the 50-command picker, including `cd ~` and `cd -`. |
+
+<div align="center">
+
+<a href="docs/assets/demo-v020/tab-check.gif"><img src="docs/assets/demo-v020/tab-check.gif" alt="NOTE REPEAT sends Tab to complete a Bash command" width="300"></a>
+
+<em>NOTE REPEAT completes a Bash command at the prompt.</em>
+
+</div>
+
+### Display & menus
+
+| Control | Action |
+|---|---|
+| K1 | Change the text size. |
+| TAP TEMPO | Cycle through nine LCD themes. |
+| SAMPLE SELECT | Cycle rainbow, pastel, comet, starfield, campfire, SampleTERM scroll, then off. |
+| B1 | Open the 11-page help. B1 or STOP closes it. |
+| B2 | Show version information. |
+| B3 | Open the shutdown confirmation. STOP cancels; PLAY shuts down. |
+| Rear POWER | Opens the same confirmation if the dedicated hardware event is available. |
+| SHIFT+STOP | Return to the stock MPC interface. Running `exit` at the Bash prompt also returns to stock. |
+
+<div align="center">
+
+<a href="docs/assets/demo-v020/themes.gif"><img src="docs/assets/demo-v020/themes.gif" alt="Cycling LCD themes with TAP TEMPO" width="300"></a>
+<a href="docs/assets/demo-v020/pad-lights.gif"><img src="docs/assets/demo-v020/pad-lights.gif" alt="Pads, panel buttons and fader lighting in a pastel sweep" width="300"></a>
+
+<em>TAP TEMPO changes the LCD theme · SAMPLE SELECT changes the lighting.</em>
+
+</div>
+
+### Diagnostics & exports
+
+| Control | Action |
+|---|---|
+| SHIFT+SAMPLE | Open SampleCHECK, or go back from the key tester. |
+| SHIFT+B1 | Save terminal text or the current diagnostic report to SD. |
+| SHIFT+B2 | Save an LCD screenshot (JPEG) to SD. |
+| SHIFT+B3 (in SampleCHECK) | Save all eight diagnostics and extra system details in one TXT file. |
+
+## Keyboard banks
+
+Tap **PAD BANK** to switch between A, B and C. Hold **SHIFT** to use the alternate row. Each cell below lists four pads in ascending order; on the MPC the bottom row is 1–4 and the top row is 13–16.
+
+| Bank | Pads 1–4 | Pads 5–8 | Pads 9–12 | Pads 13–16 |
+|---|---|---|---|---|
+| A | <code>&#97;&nbsp;&#98;&nbsp;&#99;&nbsp;&#100;</code> | <code>&#101;&nbsp;&#102;&nbsp;&#103;&nbsp;&#104;</code> | <code>&#105;&nbsp;&#106;&nbsp;&#107;&nbsp;&#108;</code> | <code>&#109;&nbsp;&#110;&nbsp;&#111;&nbsp;&#112;</code> |
+| A + SHIFT | <code>&#65;&nbsp;&#66;&nbsp;&#67;&nbsp;&#68;</code> | <code>&#69;&nbsp;&#70;&nbsp;&#71;&nbsp;&#72;</code> | <code>&#73;&nbsp;&#74;&nbsp;&#75;&nbsp;&#76;</code> | <code>&#77;&nbsp;&#78;&nbsp;&#79;&nbsp;&#80;</code> |
+| B | <code>&#113;&nbsp;&#114;&nbsp;&#115;&nbsp;&#116;</code> | <code>&#117;&nbsp;&#118;&nbsp;&#119;&nbsp;&#120;</code> | <code>&#121;&nbsp;&#122;&nbsp;&#91;&nbsp;&#93;</code> | <code>&#39;&nbsp;&#92;&nbsp;&#96;&nbsp;&#61;</code> |
+| B + SHIFT | <code>&#81;&nbsp;&#82;&nbsp;&#83;&nbsp;&#84;</code> | <code>&#85;&nbsp;&#86;&nbsp;&#87;&nbsp;&#88;</code> | <code>&#89;&nbsp;&#90;&nbsp;&#123;&nbsp;&#125;</code> | <code>&#34;&nbsp;&#124;&nbsp;&#126;&nbsp;&#43;</code> |
+| C | <code>&#49;&nbsp;&#50;&nbsp;&#51;&nbsp;&#52;</code> | <code>&#53;&nbsp;&#54;&nbsp;&#55;&nbsp;&#56;</code> | <code>&#57;&nbsp;&#48;&nbsp;&#45;&nbsp;&#43;</code> | <code>&#44;&nbsp;&#46;&nbsp;&#47;&nbsp;&#59;</code> |
+| C + SHIFT | <code>&#33;&nbsp;&#64;&nbsp;&#35;&nbsp;&#36;</code> | <code>&#37;&nbsp;&#94;&nbsp;&#38;&nbsp;&#42;</code> | <code>&#40;&nbsp;&#41;&nbsp;&#124;&nbsp;&#95;</code> | <code>&#60;&nbsp;&#62;&nbsp;&#63;&nbsp;&#58;</code> |
+
+For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `A`, `Q` or `!`.
+
+<div align="center">
+
+<a href="docs/assets/demo-v020/char-grid.gif"><img src="docs/assets/demo-v020/char-grid.gif" alt="The 4×4 character picker opened with SHIFT and PAD BANK" width="300"></a>
+
+<em>SHIFT + PAD BANK opens the character picker. Tap a pad to insert the character.</em>
+
+</div>
+
+[Full control reference](docs/USER-MANUAL.md#controls-at-a-glance) · [Visual 4×4 pad map](https://oscillune.github.io/SampleTERM/user-manual.html#keyboard-banks)
 
 <!-- YT-WIDGET:START -->
 ## Latest videos

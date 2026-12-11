@@ -155,3 +155,8 @@ body{background:var(--bg)}
 .sampleterm-cyan{color:var(--cyan)}
 
 .samplecheck-cyan{color:var(--cyan)}
+
+.bank-illustration{margin:24px auto 16px;max-width:1080px}
+.bank-illustration img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #365064}
+.bank-illustration figcaption{margin-top:8px;font-size:.88rem;color:#bacfdf}
+@media(max-width:520px){.bank-illustration{margin-top:16px}.bank-illustration img{border-radius:8px}}
