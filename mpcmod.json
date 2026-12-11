@@ -5,7 +5,7 @@
     "mpc-sample"
   ],
   "firmware": "1.4.0.8",
-  "summary": "An on-device Linux terminal for the MPC Sample. Type with the pads and run Bash on the built-in screen using official Developer Mode; no firmware flashing required.",
+  "summary": "On-device Bash and SampleCHECK diagnostics for the AKAI MPC Sample. Type with the pads, inspect hardware and connectivity, and save reports to microSD.",
   "licence": "GPL-3.0-or-later",
   "share": "page",
   "homepage": "https://oscillune.github.io/SampleTERM/"

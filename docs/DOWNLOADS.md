@@ -1,26 +1,26 @@
 # Download SampleTERM
 
-[Project home](../README.md) · [Installation and controls](USER-MANUAL.md) · [GitHub releases](https://github.com/OSCILLUNE/SampleTERM/releases)
+## v0.2.0 — Release
 
-## SD-card package
+SampleTERM with SampleCHECK.
 
-| Version | Firmware target | Asset |
-|---|---|---|
-| v0.1.12 (QA and owner-reported device test) | AKAI MPC Sample **1.4.0.8**; official Developer Mode | [`SampleTERM-v0.1.12.zip`](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SampleTERM-v0.1.12.zip) |
-| v0.1.11 local baseline | Tested on-device locally on **1.4.0.8** | Not a public release asset |
-| — | AKAI MPC Sample **1.3.0.12** | **Not supported by this package** |
+- [SD ZIP](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.2.0/SampleTERM-v0.2.0.zip)
+- [SHA256SUMS](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.2.0/SHA256SUMS)
+- [Corresponding SampleTERM source](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.2.0/SampleTERM-v0.2.0-corresponding-source.tar.gz)
+- [Matching Debian Bash and libtinfo source](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.2.0/SampleTERM-v0.2.0-Debian-corresponding-source.tar.xz)
+- [Release notes](https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.2.0)
 
-Go to [GitHub Releases](https://github.com/OSCILLUNE/SampleTERM/releases) and choose the matching SD card asset. The v0.1.12 build passed emulator QA and the owner reported successful operation on one physical MPC Sample. The “Source code” archive is not a ready-to-copy SD card package.
+Supported hardware: AKAI MPC Sample **1.4.0.8** via official Developer Mode. Use the SD ZIP (not either source archive) and compare its SHA-256 with the checksum file before extracting. Firmware **1.3.0.12** is not supported.
 
-Check the SHA-256 published alongside your downloaded archive:
+## Install on your SD card
 
-```sh
-shasum -a 256 SampleTERM-v0.1.12.zip   # macOS
-sha256sum SampleTERM-v0.1.12.zip      # Linux
-```
+Back up the SD card, projects and samples. Move any existing active autorun aside, then copy `autorun.sh` and `terminal-ram/` to the root of the card. Do not mix autorun files from different mods. [Read the installation and rollback instructions](USER-MANUAL.md#install-launch-exit). Root commands can change persistent files.
 
-Use a dedicated or backed-up SD card. Replace or move aside the active autorun for other mods; do not combine launchers. Read the [installation steps and root warning](USER-MANUAL.md#install-launch-exit) first. No Akai firmware is required or included in the download.
+## v0.1.12 — Public beta
 
-## Source and licenses
+Early build without SampleCHECK.
 
-SampleTERM’s own code is [GPL-3.0-or-later](../LICENSE). See the [third-party notices](../licenses/) for components with their own terms. Build instructions start in [BOARDING.md](../BOARDING.md). Use the same release tag for the exact SampleTERM and bundled Debian component source archives.
+- [Public v0.1.12 SD ZIP](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SampleTERM-v0.1.12.zip)
+- [v0.1.12 checksums](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SHA256SUMS)
+- [Release notes and source archives](https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12)
+- [Versioned v0.1.12 User Manual](https://github.com/OSCILLUNE/SampleTERM/blob/v0.1.12/docs/USER-MANUAL.md)
