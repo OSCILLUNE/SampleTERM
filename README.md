@@ -215,9 +215,9 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 [OSCILLUNE on YouTube](https://www.youtube.com/@oscillune)
 
 <table><tr>
+<td align="center"><a href="https://www.youtube.com/watch?v=w7ebgwLG84c"><img src="https://i.ytimg.com/vi/w7ebgwLG84c/hqdefault.jpg" alt="" width="180"><br><sub>A Linux Terminal on the AKAI MPC Sample | SampleTERM 0.2.0 Firmware Mod</sub></a></td>
 <td align="center"><a href="https://www.youtube.com/watch?v=WHD6Q6r-1NM"><img src="https://i.ytimg.com/vi/WHD6Q6r-1NM/hqdefault.jpg" alt="" width="180"><br><sub>MPC Sample Firmware Mod: ArpeggiGator Mutator Goes WILD</sub></a></td>
 <td align="center"><a href="https://www.youtube.com/watch?v=PHN8SQx8KAM"><img src="https://i.ytimg.com/vi/PHN8SQx8KAM/hqdefault.jpg" alt="" width="180"><br><sub>I Typed Linux Commands on Drum Pads | SampleTERM MOD for AKAI MPC Sample</sub></a></td>
-<td align="center"><a href="https://www.youtube.com/watch?v=n2_qzu91D9s"><img src="https://i.ytimg.com/vi/n2_qzu91D9s/hqdefault.jpg" alt="" width="180"><br><sub>AKAI MPC Sample MOD: Linux Terminal with Root Access | SampleTERM</sub></a></td>
 </tr></table>
 <!-- YT-WIDGET:END -->
 
