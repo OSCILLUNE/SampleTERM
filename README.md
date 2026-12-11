@@ -147,9 +147,9 @@ These controls apply in Bash unless noted. SampleCHECK and open menus have their
 
 <div align="center">
 
-<a href="docs/assets/demo-v020/tab-check.gif"><img src="docs/assets/demo-v020/tab-check.gif" alt="NOTE REPEAT sends Tab to complete a Bash command" width="300"></a>
+<a href="docs/assets/demo-v020/pad-lights.gif"><img src="docs/assets/demo-v020/pad-lights.gif" alt="Pads, panel buttons and fader lighting in a pastel sweep" width="300"></a>
 
-<em>NOTE REPEAT completes a Bash command at the prompt.</em>
+<em>SAMPLE SELECT cycles effects for the pads, panel buttons and fader LED.</em>
 
 </div>
 
@@ -169,9 +169,9 @@ These controls apply in Bash unless noted. SampleCHECK and open menus have their
 <div align="center">
 
 <a href="docs/assets/demo-v020/themes.gif"><img src="docs/assets/demo-v020/themes.gif" alt="Cycling LCD themes with TAP TEMPO" width="300"></a>
-<a href="docs/assets/demo-v020/pad-lights.gif"><img src="docs/assets/demo-v020/pad-lights.gif" alt="Pads, panel buttons and fader lighting in a pastel sweep" width="300"></a>
+<a href="docs/assets/demo-v020/tab-check.gif"><img src="docs/assets/demo-v020/tab-check.gif" alt="NOTE REPEAT sends Tab to complete a Bash command" width="300"></a>
 
-<em>TAP TEMPO changes the LCD theme · SAMPLE SELECT changes the lighting.</em>
+<em>TAP TEMPO changes the LCD theme · NOTE REPEAT completes a Bash command.</em>
 
 </div>
 
