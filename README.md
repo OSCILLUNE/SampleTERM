@@ -147,7 +147,7 @@ These controls apply in Bash unless noted. SampleCHECK and open menus have their
 
 <div align="center">
 
-<a href="docs/assets/demo-v020/pad-lights.gif"><img src="docs/assets/demo-v020/pad-lights.gif" alt="Pads, panel buttons and fader lighting in a pastel sweep" width="300"></a>
+<a href="docs/assets/demo-v020/pad-lights.gif"><img src="docs/assets/demo-v020/pad-lights.gif" alt="Pads, panel buttons and fader lighting in a pastel sweep" width="432"></a>
 
 <em>SAMPLE SELECT cycles effects for the pads, panel buttons and fader LED.</em>
 
