@@ -24,25 +24,58 @@ Shut down the MPC, then mount the card on a computer. Move only SampleTERM’s a
 
 ## Controls at a glance
 
+These controls apply in Bash unless noted. SampleCHECK and open menus have their own controls.
+
+### Typing & editing
+
 | Control | Action |
 |---|---|
-| PAD BANK, pads 1–16 | Cycle A/B/C; type from the selected bank |
-| DATA | Turn to choose a character; press to insert it |
-| SHIFT / PAD FX | Hold for uppercase or alternate symbols / hold for Ctrl combinations |
-| STOP / PLAY / ERASE | Space / Enter / Backspace (hold ERASE to repeat) |
-| NOTE REPEAT / SEQ / KNOB FX | Tab / `/` / `-`; no SHIFT or bank change |
-| SHIFT+PAD BANK | Open the 4×4 character picker; press a pad to insert, STOP to cancel |
-| MINUS / PLUS | Cursor left / right |
-| CHOP / LOOP | Up / down; Bash command history at the prompt |
-| MUTE / 16 LEVELS | Ctrl+C / Ctrl+R |
-| SAMPLE | Open or cancel the 50-preset alphabetical command picker (includes cd ~ and cd -) |
-| SHIFT+SAMPLE | Open SampleCHECK, or go back from the key tester |
-| Fader | Bottom: live terminal. Move up for output history |
-| K1 / TAP TEMPO | Text size / cycle nine screen themes |
-| SAMPLE SELECT | Cycle rainbow, pastel, comet, starfield, campfire, SampleTERM scroll, then off |
-| B1 / B2 / B3 | 11-page help (B1/STOP to close) / version / power menu |
-| SHIFT+B1 / SHIFT+B2 | Export terminal text or a diagnostic report to SD / save LCD JPEG to SD |
-| SHIFT+B3 in SampleCHECK | Dump all eight diagnostics and additional system details to one TXT |
+| PAD BANK | Cycle through the A/B/C character banks. |
+| Pads 1–16 | Type the character shown in the active bank. |
+| DATA | Turn to choose a character; press to insert it. |
+| SHIFT | Hold for uppercase letters or alternate symbols. |
+| PAD FX | Hold for Ctrl combinations. |
+| STOP | Insert a space in Bash. |
+| PLAY | Send Enter in Bash. |
+| ERASE | Delete the previous character; hold to repeat. |
+| NOTE REPEAT | Send Tab for Bash completion. |
+| SEQ | Type `/` in any bank, without SHIFT. |
+| KNOB FX | Type `-` in any bank, without SHIFT. |
+| SHIFT+PAD BANK | Open the 4×4 character picker. Tap a pad to insert; STOP cancels. |
+
+### Navigation & commands
+
+| Control | Action |
+|---|---|
+| MINUS | Move the cursor left. |
+| PLUS | Move the cursor right. |
+| CHOP | Move up; at the Bash prompt, recall an older command. |
+| LOOP | Move down; at the Bash prompt, recall a newer command. |
+| MUTE | Send Ctrl+C. |
+| 16 LEVELS | Send Ctrl+R to search Bash history. |
+| Fader | Move up to scroll through output. Bottom returns to live output. |
+| SAMPLE | Open or close the 50-command picker, including `cd ~` and `cd -`. |
+
+### Display & menus
+
+| Control | Action |
+|---|---|
+| K1 | Change the text size. |
+| TAP TEMPO | Cycle through nine LCD themes. |
+| SAMPLE SELECT | Cycle rainbow, pastel, comet, starfield, campfire, SampleTERM scroll, then off. |
+| B1 | Open the 11-page help. B1 or STOP closes it. |
+| B2 | Show version information. |
+| B3 | Open the shutdown confirmation. STOP cancels; PLAY shuts down. |
+| SHIFT+STOP | Return to the stock MPC interface. |
+
+### Diagnostics & exports
+
+| Control | Action |
+|---|---|
+| SHIFT+SAMPLE | Open SampleCHECK, or go back from the key tester. |
+| SHIFT+B1 | Save terminal text or the current diagnostic report to SD. |
+| SHIFT+B2 | Save an LCD screenshot (JPEG) to SD. |
+| SHIFT+B3 (in SampleCHECK) | Save all eight diagnostics and extra system details in one TXT file. |
 
 ### Keyboard banks
 

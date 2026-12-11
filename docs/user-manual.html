@@ -1,4 +1,15 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>USER-MANUAL</title><style>*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:#0c1725;color:#e8f4fc;font:16px/1.65 system-ui,-apple-system,sans-serif}.wrap{max-width:980px;margin:auto;padding:28px 24px 60px}a{color:#62e1e6;text-underline-offset:3px}img,video{max-width:100%;height:auto;border-radius:10px}h1,h2,h3{line-height:1.13;color:#f1f8fd;scroll-margin-top:14px}h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.04em}h2{font-size:clamp(1.35rem,4vw,2rem);margin-top:1.8em;padding-top:.45em;border-top:1px solid #2b4357}h3{margin-top:1.5em}pre{padding:16px;background:#09121d;overflow:auto;border:1px solid #2b4357;border-radius:12px}code{color:#bceff2;background:#09121d;border-radius:4px;padding:.12em .26em}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:8px 12px;border:1px solid #365064;overflow-wrap:anywhere}tr:nth-child(even){background:#111f2e}p,li{color:#c3d5e4}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:15px}.card{display:block;padding:18px;border:1px solid #355268;background:#122235;border-radius:14px;text-decoration:none}.card strong{display:block;font-size:1.25rem}.card span{color:#c3d5e4}nav{background:#122235;border:1px solid #355268;border-radius:10px;padding:8px 14px;margin-bottom:28px}.eyebrow{font:700 .8rem/1.8 monospace;letter-spacing:.13em;color:#62e1e6;text-transform:uppercase}.table{overflow:auto}hr{border:0;border-top:1px solid #2b4357}.table th:first-child,.table td:first-child{overflow-wrap:normal;word-break:normal}.diagnostic-table th:first-child,.diagnostic-table td:first-child{width:24%;min-width:9rem;font-weight:650}.diagnostic-table td:last-child{overflow-wrap:break-word}@media(max-width:620px){.diagnostic-table{overflow:visible}.diagnostic-table table,.diagnostic-table tbody{display:block}.diagnostic-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.diagnostic-table tr{display:block;border:1px solid #365064;border-radius:10px;margin-bottom:12px;padding:12px 14px;background:#111f2e}.diagnostic-table td{display:block;width:100%;border:0;padding:0}.diagnostic-table td:first-child{width:auto;min-width:0;margin-bottom:6px;color:#62e1e6}.diagnostic-table td:last-child{overflow-wrap:break-word}}</style><main class="wrap"><nav><a href="index.html">← SampleTERM home</a></nav><h1 id="sampleterm-user-manual">SampleTERM user manual</h1>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>USER-MANUAL</title><style>*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth}body{margin:0;background:#0c1725;color:#e8f4fc;font:16px/1.65 system-ui,-apple-system,sans-serif}.wrap{max-width:980px;margin:auto;padding:28px 24px 60px}a{color:#62e1e6;text-underline-offset:3px}img,video{max-width:100%;height:auto;border-radius:10px}h1,h2,h3{line-height:1.13;color:#f1f8fd;scroll-margin-top:14px}h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.04em}h2{font-size:clamp(1.35rem,4vw,2rem);margin-top:1.8em;padding-top:.45em;border-top:1px solid #2b4357}h3{margin-top:1.5em}pre{padding:16px;background:#09121d;overflow:auto;border:1px solid #2b4357;border-radius:12px}code{color:#bceff2;background:#09121d;border-radius:4px;padding:.12em .26em}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:8px 12px;border:1px solid #365064;overflow-wrap:anywhere}tr:nth-child(even){background:#111f2e}p,li{color:#c3d5e4}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:15px}.card{display:block;padding:18px;border:1px solid #355268;background:#122235;border-radius:14px;text-decoration:none}.card strong{display:block;font-size:1.25rem}.card span{color:#c3d5e4}nav{background:#122235;border:1px solid #355268;border-radius:10px;padding:8px 14px;margin-bottom:28px}.eyebrow{font:700 .8rem/1.8 monospace;letter-spacing:.13em;color:#62e1e6;text-transform:uppercase}.table{overflow:auto}hr{border:0;border-top:1px solid #2b4357}.table th:first-child,.table td:first-child{overflow-wrap:normal;word-break:normal}.diagnostic-table th:first-child,.diagnostic-table td:first-child{width:24%;min-width:9rem;font-weight:650}.diagnostic-table td:last-child{overflow-wrap:break-word}@media(max-width:620px){.diagnostic-table{overflow:visible}.diagnostic-table table,.diagnostic-table tbody{display:block}.diagnostic-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.diagnostic-table tr{display:block;border:1px solid #365064;border-radius:10px;margin-bottom:12px;padding:12px 14px;background:#111f2e}.diagnostic-table td{display:block;width:100%;border:0;padding:0}.diagnostic-table td:first-child{width:auto;min-width:0;margin-bottom:6px;color:#62e1e6}.diagnostic-table td:last-child{overflow-wrap:break-word}}
+.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.control-group{min-width:0;border:1px solid #365064;border-radius:12px;overflow:hidden;background:#0e1b2a}
+.control-group h3{margin:0;padding:13px 14px;background:#162b3e;font-size:1.04rem}
+.control-group thead th{color:#bbd5e6;background:#102131;font-size:.81rem}
+.control-group table{font-size:.91rem;line-height:1.42}
+.control-group th,.control-group td{padding:9px 12px;border:0;border-top:1px solid #2b4357;overflow-wrap:normal}
+.control-group th:first-child{width:36%}
+.control-group tbody th{color:#98ebef;font-weight:650;overflow-wrap:break-word}
+@media(max-width:740px){.control-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:420px){.control-group th,.control-group td{padding:8px 9px}}
+</style><main class="wrap"><nav><a href="index.html">← SampleTERM home</a></nav><h1 id="sampleterm-user-manual">SampleTERM user manual</h1>
 <p><a href="https://github.com/OSCILLUNE/SampleTERM">Home</a> · <a href="downloads.html">Downloads</a> · <a href="https://github.com/OSCILLUNE/SampleTERM/releases">Release history</a></p>
 <blockquote>
 <p>This manual documents the <strong>v0.2.0 release</strong>. For the older build, use the <a href="https://github.com/OSCILLUNE/SampleTERM/blob/v0.1.12/docs/USER-MANUAL.md">v0.1.12 manual</a>.</p>
@@ -17,82 +28,68 @@
 <h3 id="uninstall-from-the-sd-card">Uninstall from the SD card</h3>
 <p>Shut down the MPC, then mount the card on a computer. Move only SampleTERM’s active root <code>autorun.sh</code> and <code>terminal-ram/</code> out of the card root; remove its optional key guide if desired. Restore your previous autorun from the backup if you want to use another mod. Leave project/sample folders and <code>SampleTERM/log/</code> and <code>SampleTERM/screen/</code> alone unless you intentionally want to remove those exports. Safely eject the card before reinserting it.</p>
 <h2 id="controls-at-a-glance">Controls at a glance</h2>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Control</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>PAD BANK, pads 1–16</td>
-<td>Cycle A/B/C; type from the selected bank</td>
-</tr>
-<tr>
-<td>DATA</td>
-<td>Turn to choose a character; press to insert it</td>
-</tr>
-<tr>
-<td>SHIFT / PAD FX</td>
-<td>Hold for uppercase or alternate symbols / hold for Ctrl combinations</td>
-</tr>
-<tr>
-<td>STOP / PLAY / ERASE</td>
-<td>Space / Enter / Backspace (hold ERASE to repeat)</td>
-</tr>
-<tr>
-<td>NOTE REPEAT / SEQ / KNOB FX</td>
-<td>Tab / <code>/</code> / <code>-</code>; no SHIFT or bank change</td>
-</tr>
-<tr>
-<td>SHIFT+PAD BANK</td>
-<td>Open the 4×4 character picker; press a pad to insert, STOP to cancel</td>
-</tr>
-<tr>
-<td>MINUS / PLUS</td>
-<td>Cursor left / right</td>
-</tr>
-<tr>
-<td>CHOP / LOOP</td>
-<td>Up / down; Bash command history at the prompt</td>
-</tr>
-<tr>
-<td>MUTE / 16 LEVELS</td>
-<td>Ctrl+C / Ctrl+R</td>
-</tr>
-<tr>
-<td>SAMPLE</td>
-<td>Open or cancel the 50-preset alphabetical command picker (includes cd ~ and cd -)</td>
-</tr>
-<tr>
-<td>SHIFT+SAMPLE</td>
-<td>Open SampleCHECK, or go back from the key tester</td>
-</tr>
-<tr>
-<td>Fader</td>
-<td>Bottom: live terminal. Move up for output history</td>
-</tr>
-<tr>
-<td>K1 / TAP TEMPO</td>
-<td>Text size / cycle nine screen themes</td>
-</tr>
-<tr>
-<td>SAMPLE SELECT</td>
-<td>Cycle rainbow, pastel, comet, starfield, campfire, SampleTERM scroll, then off</td>
-</tr>
-<tr>
-<td>B1 / B2 / B3</td>
-<td>11-page help (B1/STOP to close) / version / power menu</td>
-</tr>
-<tr>
-<td>SHIFT+B1 / SHIFT+B2</td>
-<td>Export terminal text or a diagnostic report to SD / save LCD JPEG to SD</td>
-</tr>
-<tr>
-<td>SHIFT+B3 in SampleCHECK</td>
-<td>Dump all eight diagnostics and additional system details to one TXT</td>
-</tr>
-</tbody></table></div>
+<p>These controls apply in Bash unless noted. SampleCHECK and open menus have their own controls.</p>
+<div class="control-grid">
+<section class="control-group" aria-labelledby="control-group-1">
+<h3 id="control-group-1">Typing &amp; editing</h3>
+<table aria-labelledby="control-group-1">
+<thead><tr><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">PAD BANK</th><td>Cycle through the A/B/C character banks.</td></tr>
+<tr><th scope="row">Pads 1–16</th><td>Type the character shown in the active bank.</td></tr>
+<tr><th scope="row">DATA</th><td>Turn to choose a character; press to insert it.</td></tr>
+<tr><th scope="row">SHIFT</th><td>Hold for uppercase letters or alternate symbols.</td></tr>
+<tr><th scope="row">PAD FX</th><td>Hold for Ctrl combinations.</td></tr>
+<tr><th scope="row">STOP</th><td>Insert a space in Bash.</td></tr>
+<tr><th scope="row">PLAY</th><td>Send Enter in Bash.</td></tr>
+<tr><th scope="row">ERASE</th><td>Delete the previous character; hold to repeat.</td></tr>
+<tr><th scope="row">NOTE REPEAT</th><td>Send Tab for Bash completion.</td></tr>
+<tr><th scope="row">SEQ</th><td>Type <code>/</code> in any bank, without SHIFT.</td></tr>
+<tr><th scope="row">KNOB FX</th><td>Type <code>-</code> in any bank, without SHIFT.</td></tr>
+<tr><th scope="row">SHIFT+PAD BANK</th><td>Open the 4×4 character picker. Tap a pad to insert; STOP cancels.</td></tr>
+</tbody></table>
+</section>
+<section class="control-group" aria-labelledby="control-group-2">
+<h3 id="control-group-2">Navigation &amp; commands</h3>
+<table aria-labelledby="control-group-2">
+<thead><tr><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">MINUS</th><td>Move the cursor left.</td></tr>
+<tr><th scope="row">PLUS</th><td>Move the cursor right.</td></tr>
+<tr><th scope="row">CHOP</th><td>Move up; at the Bash prompt, recall an older command.</td></tr>
+<tr><th scope="row">LOOP</th><td>Move down; at the Bash prompt, recall a newer command.</td></tr>
+<tr><th scope="row">MUTE</th><td>Send Ctrl+C.</td></tr>
+<tr><th scope="row">16 LEVELS</th><td>Send Ctrl+R to search Bash history.</td></tr>
+<tr><th scope="row">Fader</th><td>Move up to scroll through output. Bottom returns to live output.</td></tr>
+<tr><th scope="row">SAMPLE</th><td>Open or close the 50-command picker, including <code>cd ~</code> and <code>cd -</code>.</td></tr>
+</tbody></table>
+</section>
+<section class="control-group" aria-labelledby="control-group-3">
+<h3 id="control-group-3">Display &amp; menus</h3>
+<table aria-labelledby="control-group-3">
+<thead><tr><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">K1</th><td>Change the text size.</td></tr>
+<tr><th scope="row">TAP TEMPO</th><td>Cycle through nine LCD themes.</td></tr>
+<tr><th scope="row">SAMPLE SELECT</th><td>Cycle rainbow, pastel, comet, starfield, campfire, SampleTERM scroll, then off.</td></tr>
+<tr><th scope="row">B1</th><td>Open the 11-page help. B1 or STOP closes it.</td></tr>
+<tr><th scope="row">B2</th><td>Show version information.</td></tr>
+<tr><th scope="row">B3</th><td>Open the shutdown confirmation. STOP cancels; PLAY shuts down.</td></tr>
+<tr><th scope="row">SHIFT+STOP</th><td>Return to the stock MPC interface.</td></tr>
+</tbody></table>
+</section>
+<section class="control-group" aria-labelledby="control-group-4">
+<h3 id="control-group-4">Diagnostics &amp; exports</h3>
+<table aria-labelledby="control-group-4">
+<thead><tr><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><th scope="row">SHIFT+SAMPLE</th><td>Open SampleCHECK, or go back from the key tester.</td></tr>
+<tr><th scope="row">SHIFT+B1</th><td>Save terminal text or the current diagnostic report to SD.</td></tr>
+<tr><th scope="row">SHIFT+B2</th><td>Save an LCD screenshot (JPEG) to SD.</td></tr>
+<tr><th scope="row">SHIFT+B3 (in SampleCHECK)</th><td>Save all eight diagnostics and extra system details in one TXT file.</td></tr>
+</tbody></table>
+</section>
+</div>
 <h3 id="keyboard-banks">Keyboard banks</h3>
 <p>The rows below run from pads 1 to 16. The physical A/B/C light shows the active bank. The top bar shows the DATA character and the session SD card status: SD:RW (read/write mount), SD:RO (read-only mount), or SD:-- (a mount of the original session card cannot be verified).</p>
 <pre><code class="language-text">A        a b c d  e f g h  i j k l  m n o p
