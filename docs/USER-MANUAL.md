@@ -79,16 +79,30 @@ These controls apply in Bash unless noted. SampleCHECK and open menus have their
 
 ### Keyboard banks
 
-The rows below run from pads 1 to 16. The physical A/B/C light shows the active bank. The top bar shows the DATA character and the session SD card status: SD:RW (read/write mount), SD:RO (read-only mount), or SD:-- (a mount of the original session card cannot be verified).
+Press **PAD BANK** to cycle through A, B and C. The matching indicator lights up. Each pad below shows its normal character first and its **SHIFT** character second.
 
-```text
-A        a b c d  e f g h  i j k l  m n o p
-A SHIFT  A B C D  E F G H  I J K L  M N O P
-B        q r s t  u v w x  y z [ ]  ' \ ` =
-B SHIFT  Q R S T  U V W X  Y Z { }  " | ~ +
-C        1 2 3 4  5 6 7 8  9 0 - +  , . / ;
-C SHIFT  ! @ # $  % ^ & *  ( ) | _  < > ? :
-```
+| Pad | Bank A · A–P | Bank B · Q–Z and symbols | Bank C · digits and punctuation |
+|---:|:---:|:---:|:---:|
+| 1 | <code>&#97;</code> → <code>&#65;</code> | <code>&#113;</code> → <code>&#81;</code> | <code>&#49;</code> → <code>&#33;</code> |
+| 2 | <code>&#98;</code> → <code>&#66;</code> | <code>&#114;</code> → <code>&#82;</code> | <code>&#50;</code> → <code>&#64;</code> |
+| 3 | <code>&#99;</code> → <code>&#67;</code> | <code>&#115;</code> → <code>&#83;</code> | <code>&#51;</code> → <code>&#35;</code> |
+| 4 | <code>&#100;</code> → <code>&#68;</code> | <code>&#116;</code> → <code>&#84;</code> | <code>&#52;</code> → <code>&#36;</code> |
+| 5 | <code>&#101;</code> → <code>&#69;</code> | <code>&#117;</code> → <code>&#85;</code> | <code>&#53;</code> → <code>&#37;</code> |
+| 6 | <code>&#102;</code> → <code>&#70;</code> | <code>&#118;</code> → <code>&#86;</code> | <code>&#54;</code> → <code>&#94;</code> |
+| 7 | <code>&#103;</code> → <code>&#71;</code> | <code>&#119;</code> → <code>&#87;</code> | <code>&#55;</code> → <code>&#38;</code> |
+| 8 | <code>&#104;</code> → <code>&#72;</code> | <code>&#120;</code> → <code>&#88;</code> | <code>&#56;</code> → <code>&#42;</code> |
+| 9 | <code>&#105;</code> → <code>&#73;</code> | <code>&#121;</code> → <code>&#89;</code> | <code>&#57;</code> → <code>&#40;</code> |
+| 10 | <code>&#106;</code> → <code>&#74;</code> | <code>&#122;</code> → <code>&#90;</code> | <code>&#48;</code> → <code>&#41;</code> |
+| 11 | <code>&#107;</code> → <code>&#75;</code> | <code>&#91;</code> → <code>&#123;</code> | <code>&#45;</code> → <code>&#124;</code> |
+| 12 | <code>&#108;</code> → <code>&#76;</code> | <code>&#93;</code> → <code>&#125;</code> | <code>&#43;</code> → <code>&#95;</code> |
+| 13 | <code>&#109;</code> → <code>&#77;</code> | <code>&#39;</code> → <code>&#34;</code> | <code>&#44;</code> → <code>&#60;</code> |
+| 14 | <code>&#110;</code> → <code>&#78;</code> | <code>&#92;</code> → <code>&#124;</code> | <code>&#46;</code> → <code>&#62;</code> |
+| 15 | <code>&#111;</code> → <code>&#79;</code> | <code>&#96;</code> → <code>&#126;</code> | <code>&#47;</code> → <code>&#63;</code> |
+| 16 | <code>&#112;</code> → <code>&#80;</code> | <code>&#61;</code> → <code>&#43;</code> | <code>&#59;</code> → <code>&#58;</code> |
+
+[Open the visual 4×4 pad map](https://oscillune.github.io/SampleTERM/user-manual.html#keyboard-banks).
+
+The top bar shows the DATA character and the session SD card status: `SD:RW` (read/write), `SD:RO` (read-only), or `SD:--` (the original session card mount cannot be verified).
 
 ### Fast typing
 

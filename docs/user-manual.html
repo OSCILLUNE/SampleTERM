@@ -9,6 +9,16 @@
 .control-group tbody th{color:#98ebef;font-weight:650;overflow-wrap:break-word}
 @media(max-width:740px){.control-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:420px){.control-group th,.control-group td{padding:8px 9px}}
+
+ .bank-legend{display:flex;flex-wrap:wrap;gap:7px 17px;list-style:none;padding:0;margin:0 0 12px;font-size:.86rem}.bank-a{--bank:#7be4f3}.bank-b{--bank:#d6b3ff}.bank-c{--bank:#ffd180}.bank-legend li{color:var(--bank)}
+.pad-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;max-width:740px}.pad-map li{min-width:0;padding:8px 10px 9px;border:1px solid #365064;border-radius:10px;background:#102234}.pad-number{display:block;color:#9eb7ca;font:650 .65rem/1.35 ui-monospace,monospace;letter-spacing:.065em;margin-bottom:4px}
+.pad-pair{display:flex;justify-content:space-between;align-items:baseline;gap:4px;color:var(--bank);font:600 .85rem/1.55 ui-monospace,monospace}.pad-pair code{display:inline-flex;align-items:center;gap:4px;padding:0;background:none;color:#f1f8fd;font:inherit}.pad-pair b{min-width:1ch;text-align:center}.pad-divider{color:#8198ac}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:440px){.pad-map{gap:4px}.pad-map li{padding:5px 4px 6px;border-radius:7px}.pad-pair,.pad-pair code{gap:2px}.pad-pair{font-size:.77rem}.pad-number{font-size:.62rem;letter-spacing:0}}
+
+ .bank-legend{display:flex;flex-wrap:wrap;gap:7px 17px;list-style:none;padding:0;margin:0 0 12px;font-size:.86rem}.bank-a{--bank:#7be4f3}.bank-b{--bank:#d6b3ff}.bank-c{--bank:#ffd180}.bank-legend li{color:var(--bank)}
+.pad-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0;max-width:740px}.pad-map li{min-width:0;padding:8px 10px 9px;border:1px solid #365064;border-radius:10px;background:#102234}.pad-number{display:block;color:#9eb7ca;font:650 .65rem/1.35 ui-monospace,monospace;letter-spacing:.065em;margin-bottom:4px}
+.pad-pair{display:flex;justify-content:space-between;align-items:baseline;gap:4px;color:var(--bank);font:600 .85rem/1.55 ui-monospace,monospace}.pad-pair code{display:inline-flex;align-items:center;gap:4px;padding:0;background:none;color:#f1f8fd;font:inherit}.pad-pair b{min-width:1ch;text-align:center}.pad-divider{color:#8198ac}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:440px){.pad-map{gap:4px}.pad-map li{padding:5px 4px 6px;border-radius:7px}.pad-pair,.pad-pair code{gap:2px}.pad-pair{font-size:.77rem}.pad-number{font-size:.62rem;letter-spacing:0}}
 </style><main class="wrap"><nav><a href="index.html">← SampleTERM home</a></nav><h1 id="sampleterm-user-manual">SampleTERM user manual</h1>
 <p><a href="https://github.com/OSCILLUNE/SampleTERM">Home</a> · <a href="downloads.html">Downloads</a> · <a href="https://github.com/OSCILLUNE/SampleTERM/releases">Release history</a></p>
 <blockquote>
@@ -91,14 +101,92 @@
 </section>
 </div>
 <h3 id="keyboard-banks">Keyboard banks</h3>
-<p>The rows below run from pads 1 to 16. The physical A/B/C light shows the active bank. The top bar shows the DATA character and the session SD card status: SD:RW (read/write mount), SD:RO (read-only mount), or SD:-- (a mount of the original session card cannot be verified).</p>
-<pre><code class="language-text">A        a b c d  e f g h  i j k l  m n o p
-A SHIFT  A B C D  E F G H  I J K L  M N O P
-B        q r s t  u v w x  y z [ ]  &#39; \ ` =
-B SHIFT  Q R S T  U V W X  Y Z { }  &quot; | ~ +
-C        1 2 3 4  5 6 7 8  9 0 - +  , . / ;
-C SHIFT  ! @ # $  % ^ &amp; *  ( ) | _  &lt; &gt; ? :
-</code></pre>
+<p>Press <strong>PAD BANK</strong> to cycle through A, B and C. The matching indicator lights up. Each pad below shows its normal character first and its <strong>SHIFT</strong> character second.</p>
+<ul class="bank-legend"><li class="bank-a">Bank A: A–P</li><li class="bank-b">Bank B: Q–Z and symbols</li><li class="bank-c">Bank C: digits and punctuation</li></ul>
+<ol class="pad-map" aria-label="Pad map, laid out as on the MPC Sample, from top left to bottom right">
+<li value="13"><span class="pad-number">PAD 13</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>m</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>M</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>&#x27;</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>&quot;</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>,</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>&lt;</b></code></div>
+</li>
+<li value="14"><span class="pad-number">PAD 14</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>n</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>N</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>\</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>|</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>.</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>&gt;</b></code></div>
+</li>
+<li value="15"><span class="pad-number">PAD 15</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>o</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>O</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>`</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>~</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>/</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>?</b></code></div>
+</li>
+<li value="16"><span class="pad-number">PAD 16</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>p</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>P</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>=</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>+</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>;</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>:</b></code></div>
+</li>
+<li value="9"><span class="pad-number">PAD 09</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>i</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>I</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>y</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>Y</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>9</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>(</b></code></div>
+</li>
+<li value="10"><span class="pad-number">PAD 10</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>j</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>J</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>z</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>Z</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>0</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>)</b></code></div>
+</li>
+<li value="11"><span class="pad-number">PAD 11</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>k</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>K</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>[</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>{</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>-</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>|</b></code></div>
+</li>
+<li value="12"><span class="pad-number">PAD 12</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>l</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>L</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>]</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>}</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>+</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>_</b></code></div>
+</li>
+<li value="5"><span class="pad-number">PAD 05</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>e</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>E</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>u</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>U</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>5</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>%</b></code></div>
+</li>
+<li value="6"><span class="pad-number">PAD 06</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>f</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>F</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>v</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>V</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>6</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>^</b></code></div>
+</li>
+<li value="7"><span class="pad-number">PAD 07</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>g</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>G</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>w</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>W</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>7</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>&amp;</b></code></div>
+</li>
+<li value="8"><span class="pad-number">PAD 08</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>h</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>H</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>x</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>X</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>8</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>*</b></code></div>
+</li>
+<li value="1"><span class="pad-number">PAD 01</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>a</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>A</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>q</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>Q</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>1</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>!</b></code></div>
+</li>
+<li value="2"><span class="pad-number">PAD 02</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>b</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>B</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>r</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>R</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>2</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>@</b></code></div>
+</li>
+<li value="3"><span class="pad-number">PAD 03</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>c</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>C</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>s</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>S</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>3</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>#</b></code></div>
+</li>
+<li value="4"><span class="pad-number">PAD 04</span>
+<div class="pad-pair bank-a" data-bank="A"><span><span class="sr-only">Bank </span>A</span><code><span class="sr-only">Normal </span><b>d</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>D</b></code></div>
+<div class="pad-pair bank-b" data-bank="B"><span><span class="sr-only">Bank </span>B</span><code><span class="sr-only">Normal </span><b>t</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>T</b></code></div>
+<div class="pad-pair bank-c" data-bank="C"><span><span class="sr-only">Bank </span>C</span><code><span class="sr-only">Normal </span><b>4</b><span class="pad-divider" aria-hidden="true">→</span><span class="sr-only">Shift </span><b>$</b></code></div>
+</li>
+</ol>
+<p>For example, Pad 1 types <code>a</code> in A, <code>q</code> in B and <code>1</code> in C. Hold SHIFT for <code>A</code>, <code>Q</code> or <code>!</code> instead.</p>
+<p>The top bar shows the DATA character and the session SD card status: <code>SD:RW</code> (read/write), <code>SD:RO</code> (read-only), or <code>SD:--</code> (the original session card mount cannot be verified).</p>
 <h3 id="fast-typing">Fast typing</h3>
 <p><strong>NOTE REPEAT</strong> sends Tab to the active program. At the Bash prompt, Tab completes commands and paths; a second tap can show multiple matches. It never sends Enter. <strong>SEQ</strong> types <code>/</code> and <strong>KNOB FX</strong> types <code>-</code> no matter which bank is active. These three shortcuts do not enter text while the SAMPLE picker or an overlay is open.</p>
 <p><strong>ERASE</strong> deletes once on press, waits about 600 ms, then repeats about every 65 ms until release. It does not repeat inside a picker.</p>
