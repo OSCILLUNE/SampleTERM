@@ -47,8 +47,8 @@ These controls apply in Bash unless noted. SampleCHECK and open menus have their
 
 | Control | Action |
 |---|---|
-| MINUS | Move the cursor left. |
-| PLUS | Move the cursor right. |
+| MINUS (-) | Move the cursor left. |
+| PLUS (+) | Move the cursor right. |
 | CHOP | Move up; at the Bash prompt, recall an older command. |
 | LOOP | Move down; at the Bash prompt, recall a newer command. |
 | MUTE | Send Ctrl+C. |
