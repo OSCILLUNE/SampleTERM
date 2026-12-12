@@ -2,7 +2,7 @@
 
 <a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
 
-<img src="https://oscillune.github.io/SampleTERM/assets/sampleterm-banner.webp?v=wordmark" alt="SampleTERM and SampleCHECK by OSCILLUNE: the original MPC and terminal artwork with the blue SampleCHECK scanner mascot facing inward" width="760">
+<img src="https://oscillune.github.io/SampleTERM/assets/sampleterm-banner.webp?v=blue-check" alt="SampleTERM and SampleCHECK by OSCILLUNE: the original MPC and terminal artwork with the blue SampleCHECK scanner mascot facing inward" width="760">
 
 # SampleTERM
 
@@ -94,7 +94,9 @@ Real LCD captures: process monitor, scrollback, vi and Bash reverse search.
 
 </details>
 
-## SampleCHECK
+<a name="samplecheck"></a>
+
+<h2>Meet <img src="docs/assets/samplecheck-wordmark.svg" height="22" alt="SampleCHECK">.</h2>
 
 Hold **SHIFT** and tap **SAMPLE**. Check why a computer is not seeing the MPC over USB, whether a card has mounted read/write, or whether a pad or audio input is responding. If you can launch from SD and the source files are still readable, use Bash to copy important files to a writable card without relying on a computer connection.
 
