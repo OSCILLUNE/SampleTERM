@@ -16,7 +16,7 @@
 
 [Install](#installation) · [Watch demos](#interface) · [SampleCHECK](#samplecheck) · [Controls](#controls) · [Keyboard banks](#keyboard-banks) · [Download](#download)
 
-**Support SampleTERM:** [Ko-fi](https://ko-fi.com/arpeggigator) · [GitHub Sponsors](https://github.com/sponsors/OSCILLUNE)
+**Support SampleTERM:** [Ko-fi](https://ko-fi.com/oscillune) · [GitHub Sponsors](https://github.com/sponsors/OSCILLUNE)
 
 </div>
 
