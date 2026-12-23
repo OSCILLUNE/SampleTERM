@@ -223,17 +223,26 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 </tr></table>
 <!-- YT-WIDGET:END -->
 
-## Also by OSCILLUNE: ArpeggiGator
+## Also by OSCILLUNE
 
-<div align="center">
-
-<a href="https://oscillune.github.io/ArpeggiGator/"><img src="docs/assets/arpeggigator-banner.webp" width="360" alt="ArpeggiGator by OSCILLUNE"></a>
-
-Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.
-
-[ArpeggiGator project website ↗](https://oscillune.github.io/ArpeggiGator/) · [User Manual ↗](https://oscillune.github.io/ArpeggiGator/user-manual.html)
-
-</div>
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://oscillune.github.io/ArpeggiGator/"><img src="https://raw.githubusercontent.com/OSCILLUNE/ArpeggiGator/main/assets/readme-user-banner.webp" width="320" alt="ArpeggiGator"></a></td>
+<td align="center" width="50%"><a href="https://oscillune.github.io/emupler/"><img src="docs/assets/emupler-related.webp" width="320" alt="EMUPLER"></a></td>
+</tr>
+<tr>
+<td align="center">Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.</td>
+<td align="center">Retro game launcher and media tools for the AKAI MPC Sample. Load ROMs directly from your SD card.</td>
+</tr>
+<tr>
+<td align="center"><a href="https://oscillune.github.io/ArpeggiGator/">Website ↗</a></td>
+<td align="center"><a href="https://oscillune.github.io/emupler/">Website ↗</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/OSCILLUNE/ArpeggiGator">GitHub ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/emupler">GitHub ↗</a></td>
+</tr>
+</table>
 
 ## Download
 
