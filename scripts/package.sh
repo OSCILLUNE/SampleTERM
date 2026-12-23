@@ -32,4 +32,4 @@ cp "$root/packaging/SOURCE-NOTICE.txt" "$tmp/terminal-ram/"
 chmod 755 "$tmp/autorun.sh" "$tmp/terminal-ram/mpc-console" "$tmp/terminal-ram/bash.bin" "$tmp/terminal-ram/bash-launch" "$tmp/terminal-ram/supervisor.sh"
 (cd "$tmp/terminal-ram" && checksum mpc-console bash.bin libtinfo.so.6 bash-launch supervisor.sh > SHA256SUMS)
 test ! -e "$dest" || { echo "Refusing to overwrite: $dest" >&2; exit 2; }
-(cd "$tmp" && COPYFILE_DISABLE=1 zip -q -r "$dest" autorun.sh terminal-ram MPC-TERMINAL-KLAWISZE.txt)
+(cd "$tmp" && COPYFILE_DISABLE=1 zip -X -q -r "$dest" autorun.sh terminal-ram MPC-TERMINAL-KLAWISZE.txt)

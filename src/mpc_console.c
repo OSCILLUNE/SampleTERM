@@ -53,7 +53,8 @@ static void glyph(int x,int y,unsigned char ch,uint32_t fg,uint32_t bg) {
             paint_fb[(y+r)*LCD_W+x+c]=(FONT_S[ch-32][r] & (0x80>>c)) ? fg : bg;
 }
 extern int hw_screen_failed;
-#define SAMPLETERM_VERSION "v0.2.0"
+#define SAMPLETERM_PUBLIC_VERSION "v0.2.0"
+#define SAMPLETERM_VERSION SAMPLETERM_PUBLIC_VERSION ".1"
 struct theme { const char *name; uint32_t bg, fg, cursor; };
 static const struct theme themes[]={
     {"White on black",0x070c12,0xf2f5f7,0x55e6ef},
@@ -705,7 +706,7 @@ static int write_diag_section(FILE *f,const struct viewport *v,const char *card,
     return ferror(f)?-1:0;
 }
 static int write_diag_report(FILE *f,const struct viewport *v,const char *card,const char *date,int all) {
-    fprintf(f,"SampleTERM %s / SampleCHECK / %s\nUTC: %s\n\n",SAMPLETERM_VERSION,
+    fprintf(f,"SampleTERM %s / SampleCHECK / %s\nUTC: %s\n\n",SAMPLETERM_PUBLIC_VERSION,
             all?"ALL DIAGNOSTICS":diag_title(v->overlay),date);
     if(!all)return write_diag_section(f,v,card,v->overlay);
     fprintf(f,"Read-only snapshot. No probes or recording were started.\n"
