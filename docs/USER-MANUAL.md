@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Downloads](DOWNLOADS.md) · [Release history](https://github.com/OSCILLUNE/SampleTERM/releases)
 
-> This manual documents the **v0.2.0 release**. For the older build, use the [v0.1.12 manual](https://github.com/OSCILLUNE/SampleTERM/blob/v0.1.12/docs/USER-MANUAL.md).
+> This manual documents the **v0.2.0 release**.
 
 ## Supported setup
 

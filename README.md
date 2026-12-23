@@ -42,7 +42,7 @@ See the [complete v0.2.0 changelog](CHANGELOG.md#v020) or the [SampleCHECK workf
 
 On **1.4.0.8**, use the official Developer Mode loader and a backed-up SD card. Move the previous active autorun aside before copying the contents of the SampleTERM ZIP. Start with the [installation and rollback instructions](docs/USER-MANUAL.md#install-launch-exit).
 
-Firmware **1.3.0.12** is not supported. The owner tested the pre-release SD build on physical MPC Sample. The public build replaces one preset with the BusyBox-compatible `ip link`; this final package was verified in the 1.4.0.8 emulator. For the older v0.1.12 package, use the [versioned manual](https://github.com/OSCILLUNE/SampleTERM/blob/v0.1.12/docs/USER-MANUAL.md).
+Firmware **1.3.0.12** is not supported. The owner tested the pre-release SD build on physical MPC Sample. The public build replaces one preset with the BusyBox-compatible `ip link`; this final package was verified in the 1.4.0.8 emulator.
 
 ## Interface
 

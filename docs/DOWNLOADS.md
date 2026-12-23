@@ -19,8 +19,3 @@ Back up the SD card, projects and samples. Move any existing active autorun asid
 ## v0.1.12 — Public beta
 
 Early build without SampleCHECK.
-
-- [Public v0.1.12 SD ZIP](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SampleTERM-v0.1.12.zip)
-- [v0.1.12 checksums](https://github.com/OSCILLUNE/SampleTERM/releases/download/v0.1.12/SHA256SUMS)
-- [Release notes and source archives](https://github.com/OSCILLUNE/SampleTERM/releases/tag/v0.1.12)
-- [Versioned v0.1.12 User Manual](https://github.com/OSCILLUNE/SampleTERM/blob/v0.1.12/docs/USER-MANUAL.md)
