@@ -239,4 +239,4 @@ Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melod
 
 [SD-card ZIP, source archives and SHA-256](docs/DOWNLOADS.md) · [Release history](https://github.com/OSCILLUNE/SampleTERM/releases)
 
-[Contributor orientation](BOARDING.md) · [GPL-3.0-or-later](LICENSE) · [Third-party notices](docs/THIRD-PARTY.md) · [ArpeggiGator](https://github.com/OSCILLUNE/ArpeggiGator)
+[Contributor orientation](BOARDING.md) · [GPL-3.0-or-later](LICENSE) · [Third-party notices](docs/THIRD-PARTY.md) · [ArpeggiGator](https://github.com/OSCILLUNE/ArpeggiGator) · [EMUPLER](https://github.com/OSCILLUNE/emupler)
