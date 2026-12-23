@@ -244,6 +244,25 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 </tr>
 </table>
 
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://github.com/OSCILLUNE/atb#readme"><img src="https://raw.githubusercontent.com/OSCILLUNE/atb/main/docs/atb-splash-3x.png" height="180" alt="Antonio the Bouncer"></a></td>
+<td align="center" width="50%"><a href="https://github.com/OSCILLUNE/hit-speed#readme"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
+</tr>
+<tr>
+<td align="center">One SD card. Pick which installed mod starts on your AKAI MPC Sample, or return to the original interface.</td>
+<td align="center">An original PlayStation homebrew arcade racer with five courses, four drivers and an original soundtrack.</td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/OSCILLUNE/atb/releases/tag/v0.1.0">Downloads ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md">Downloads ↗</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/OSCILLUNE/atb">GitHub ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed">GitHub ↗</a></td>
+</tr>
+</table>
+
 ## Download
 
 [SD-card ZIP, source archives and SHA-256](docs/DOWNLOADS.md) · [Release history](https://github.com/OSCILLUNE/SampleTERM/releases)
