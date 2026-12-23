@@ -2,7 +2,7 @@
 
 <a href="https://oscillune.github.io/"><img src="docs/assets/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
 
-<img src="https://oscillune.github.io/SampleTERM/assets/sampleterm-banner.webp?v=blue-check" alt="SampleTERM and SampleCHECK by OSCILLUNE: the original MPC and terminal artwork with the blue SampleCHECK scanner mascot facing inward" width="760">
+<img src="https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/main/docs/assets/sampleterm-banner.webp" alt="SampleTERM and SampleCHECK by OSCILLUNE: the original MPC and terminal artwork with the blue SampleCHECK scanner mascot facing inward" width="760">
 
 # SampleTERM
 
@@ -227,8 +227,8 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 
 <table>
 <tr>
-<td align="center" width="50%"><a href="https://oscillune.github.io/ArpeggiGator/"><img src="https://raw.githubusercontent.com/OSCILLUNE/ArpeggiGator/main/assets/readme-user-banner.webp" width="320" alt="ArpeggiGator"></a></td>
-<td align="center" width="50%"><a href="https://oscillune.github.io/emupler/"><img src="docs/assets/emupler-related.webp" width="320" alt="EMUPLER"></a></td>
+<td align="center" width="50%"><a href="https://oscillune.github.io/ArpeggiGator/"><img src="https://raw.githubusercontent.com/OSCILLUNE/ArpeggiGator/main/assets/readme-user-banner.webp" height="180" alt="ArpeggiGator"></a></td>
+<td align="center" width="50%"><a href="https://oscillune.github.io/emupler/"><img src="https://raw.githubusercontent.com/OSCILLUNE/emupler/main/media/emupler-catalog-cover.png" height="180" alt="EMUPLER"></a></td>
 </tr>
 <tr>
 <td align="center">Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.</td>

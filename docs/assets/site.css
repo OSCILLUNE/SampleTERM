@@ -160,3 +160,7 @@ body{background:var(--bg)}
 .bank-illustration img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #365064}
 .bank-illustration figcaption{margin-top:8px;font-size:.88rem;color:#bacfdf}
 @media(max-width:520px){.bank-illustration{margin-top:16px}.bank-illustration img{border-radius:8px}}
+
+/* Keep the related projects together, without a section-height gap. */
+#arpeggigator .related-card + .related-card{margin-top:1rem}
+#arpeggigator .related-card img{aspect-ratio:3/2;object-fit:contain}
