@@ -247,7 +247,7 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 <table align="center">
 <tr>
 <td align="center" width="50%"><a href="https://github.com/OSCILLUNE/atb#readme"><img src="https://raw.githubusercontent.com/OSCILLUNE/atb/main/docs/atb-splash-3x.png" height="180" alt="Antonio the Bouncer"></a></td>
-<td align="center" width="50%"><a href="https://github.com/OSCILLUNE/hit-speed#readme"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
+<td align="center" width="50%"><a href="https://oscillune.github.io/hit-speed/"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
 </tr>
 <tr>
 <td align="center">One SD card. Pick which installed mod starts on your AKAI MPC Sample, or return to the original interface.</td>
@@ -255,7 +255,7 @@ For example, Pad 1 types `a`, `q` or `1` depending on the bank. Hold SHIFT for `
 </tr>
 <tr>
 <td align="center"><a href="https://github.com/OSCILLUNE/atb/releases/tag/v0.1.0">Downloads ↗</a></td>
-<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md">Downloads ↗</a></td>
+<td align="center"><a href="https://oscillune.github.io/hit-speed/">Website ↗</a></td>
 </tr>
 <tr>
 <td align="center"><a href="https://github.com/OSCILLUNE/atb">GitHub ↗</a></td>
